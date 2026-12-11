@@ -1,0 +1,31 @@
+{
+  "restroom_id": "south",
+  "source_time_s": 94.2,
+  "queue_geometry": {
+    "version": 2,
+    "candidate_dwell_s": 2.0,
+    "candidates": [],
+    "confirmed_roi_ids": [],
+    "points": [],
+    "candidate_count": 0,
+    "occluded_count": 0,
+    "suppressed_count": 0
+  },
+  "frame_index": 2826,
+  "entries": 2,
+  "exits": 2,
+  "waiting_observed": 0,
+  "waiting_grace": 0,
+  "waiting_candidate_observed": 0,
+  "waiting_confirmed_observed": 0,
+  "waiting_total": 0,
+  "grace_suppressed": 0,
+  "net_inflow": 0,
+  "inside_estimate": 3,
+  "measurement_status": "measuring;crossing_candidate_pending;crossing_unconfirmed_recorded;observation_gap_reset_recorded",
+  "internal_waiting_estimate": 0,
+  "current_waiting_estimate": 0,
+  "total_queue_estimate": 0,
+  "available_stalls_estimate": 16,
+  "expected_wait_s": 5.526315789473684
+}

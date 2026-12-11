@@ -1,0 +1,16 @@
+﻿restroom_id,video_time_s,frame_index,track_id,direction,position_x,position_y,crossing_time_estimate_s,reason
+north,15.333333333333334,368,2,entry,303.79345703125,240.32638549804688,15.007092106158039,confirmed_origin -> finite_segment -> confirmed_destination
+north,21.25,510,69,exit,254.03768157958984,281.5072937011719,20.889125191813616,confirmed_origin -> finite_segment -> confirmed_destination
+north,28.875,693,3,entry,314.3147430419922,241.29647827148438,28.44108469458346,confirmed_origin -> finite_segment -> confirmed_destination
+north,37.083333333333336,890,99,exit,251.18262481689453,268.95611572265625,36.80580065612975,confirmed_origin -> finite_segment -> confirmed_destination
+north,44.166666666666664,1060,123,exit,250.22179412841797,274.5060729980469,43.85256209030254,confirmed_origin -> finite_segment -> confirmed_destination
+north,47.375,1137,109,entry,313.63885498046875,248.50942993164062,46.99845389416157,confirmed_origin -> finite_segment -> confirmed_destination
+north,53.333333333333336,1280,163,exit,244.35437774658203,265.4554138183594,52.96841109755892,confirmed_origin -> finite_segment -> confirmed_destination
+north,56.833333333333336,1364,5,entry,310.89947509765625,238.66287231445312,56.4033709333281,confirmed_origin -> finite_segment -> confirmed_destination
+north,70.25,1686,4,entry,283.0457763671875,228.11752319335938,69.99854769320022,confirmed_origin -> finite_segment -> confirmed_destination
+north,82.375,1977,210,exit,233.50521087646484,255.65597534179688,82.06340182186983,confirmed_origin -> finite_segment -> confirmed_destination
+north,85.45833333333333,2051,212,exit,226.95563507080078,268.8391418457031,84.88800184177133,confirmed_origin -> finite_segment -> confirmed_destination
+north,90.54166666666667,2173,202,entry,251.55648803710938,225.14886474609375,90.26359131138236,confirmed_origin -> finite_segment -> confirmed_destination
+north,97.375,2337,228,exit,186.99285888671875,254.39356994628906,96.98664471781841,confirmed_origin -> finite_segment -> confirmed_destination
+north,100.91666666666667,2422,241,exit,211.46582794189453,254.63047790527344,100.48174692043496,confirmed_origin -> finite_segment -> confirmed_destination
+north,103.75,2490,255,exit,201.37120819091797,256.59747314453125,103.19378153517033,confirmed_origin -> finite_segment -> confirmed_destination

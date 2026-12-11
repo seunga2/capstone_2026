@@ -1,0 +1,16 @@
+body{background:#f7f8fa;color:#202735;font-family:Inter,Pretendard,"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0;font-size:12px}
+button{background:#1555ef;color:#fff;border-radius:6px;font-size:12px;font-weight:550;padding:9px 14px}
+.bar{background:white;border:1px solid #ebedf1;border-radius:8px;padding:12px 15px;box-shadow:0 2px 5px #20273502;gap:12px;margin-bottom:17px}
+.bar .pause-button{background:#f4f6fa;color:#68758a}.bar input[type=range]{accent-color:#1555ef}
+.statline{gap:17px;margin:0 0 17px}.statline>div{border:1px solid #ebedf1;border-radius:8px;box-shadow:0 2px 5px #20273502;padding:18px 20px;background:white}
+.statline .small{font-size:11px;color:#929baa}.statline strong{font-size:29px;line-height:1.4;letter-spacing:-.7px;color:#1555ef;margin-top:7px}.statline .unit{font-size:13px;font-weight:450;color:#a6adba}
+.cards{gap:17px}.card{border:1px solid #ebedf1;border-radius:9px;box-shadow:0 2px 5px #20273502;background:white;overflow:hidden}
+.cardhead{padding:16px;font-size:13px;color:#303b4d;font-weight:650;border-bottom:1px solid #f0f2f6}.pill{background:#eff4ff;color:#7188bd;border:0;font-size:9px;border-radius:4px;padding:4px 7px}
+.video{background:#f1f4f8}.video .empty{display:grid;place-items:center;min-height:165px;background:#f7f9fc;color:#a0a9b8;font-size:11px}
+.cctv-tag,.cctv-clock{border-radius:3px;background:#202735aa;font-size:10px;padding:4px 7px}
+.metrics{padding:17px 16px;gap:16px 8px}.metrics .small{font-size:10px;color:#8c97a8;line-height:1.5}.big{font-size:20px;color:#384964;margin-top:5px;font-weight:650}
+.foot{padding:12px 16px;border-top:1px solid #f0f2f6}.foot>span:last-child{color:#a2acba;font-size:10px}.congestion-badge{font-size:11px;min-height:28px;padding:4px 11px;border-radius:5px;min-width:63px}
+.train-alert-panel{border:1px solid #ebedf1!important;border-radius:8px!important;box-shadow:0 2px 5px #20273502;margin-top:18px!important;padding:19px!important}
+.train-alert-panel h2{font-size:14px!important;font-weight:650;color:#313d50}.train-alert-panel th{font-size:11px;color:#9ba4b3;font-weight:500;border-bottom:1px solid #edf0f5;padding:12px 7px}.train-alert-panel td{padding:12px 7px;border-bottom:1px solid #f3f5f8;color:#606d83;font-size:12px}
+.notice{color:#a2aaba;font-size:10px;line-height:1.7;margin-top:15px}.detail-head{font-size:14px;color:#354156;margin:2px 0 16px}.detail-video{border:1px solid #ebedf1;border-radius:9px}.detail-info{border-color:#ebedf1;border-radius:8px}.detail-info .small{color:#929baa}.detail-info strong{color:#42536f}.detail-congestion{border-radius:8px}
+@media(max-width:700px){.statline{gap:8px}.statline>div{padding:13px 10px}.statline strong{font-size:24px}.cards{grid-template-columns:1fr;gap:14px}.metrics{grid-template-columns:1fr 1fr}.video .empty{min-height:190px}.bar{flex-wrap:wrap}.bar input[type=range]{min-width:120px}.detail-shell{grid-template-columns:1fr}}

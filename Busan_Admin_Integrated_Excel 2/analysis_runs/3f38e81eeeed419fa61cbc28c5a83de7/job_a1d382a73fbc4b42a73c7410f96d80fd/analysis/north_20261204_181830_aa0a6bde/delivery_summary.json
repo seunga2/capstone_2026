@@ -1,0 +1,34 @@
+{
+  "run_id": "north_20261204_181830_aa0a6bde",
+  "settings": {
+    "csv_split_interval_s": 3600,
+    "prediction_mode": "disabled",
+    "delivery": {
+      "queue_capacity": 32,
+      "max_attempts": 3,
+      "retry_delay_s": 0.05,
+      "shutdown_timeout_s": 2.0,
+      "mock_delay_s": 0.0
+    }
+  },
+  "generated": 105,
+  "stored": 105,
+  "queued": 0,
+  "delivery_disabled_records": 105,
+  "enqueue_errors": 0,
+  "stored_without_outbox": 0,
+  "csv_files": [
+    {
+      "path": "/Users/ire/Downloads/Busan_Admin_Integrated_Excel 2/analysis_runs/3f38e81eeeed419fa61cbc28c5a83de7/job_a1d382a73fbc4b42a73c7410f96d80fd/analysis/north_20261204_181830_aa0a6bde/shared/north_2026-10-14_1400.csv",
+      "rows": 105,
+      "closed": true
+    }
+  ],
+  "record_index": "/Users/ire/Downloads/Busan_Admin_Integrated_Excel 2/analysis_runs/3f38e81eeeed419fa61cbc28c5a83de7/job_a1d382a73fbc4b42a73c7410f96d80fd/analysis/north_20261204_181830_aa0a6bde/record_index.jsonl",
+  "delivery": null,
+  "delivery_status": "disabled",
+  "closed": true,
+  "time_basis": "video_time_not_process_wall_clock",
+  "wall_clock_arrivals_not_guaranteed_every_second": true,
+  "prediction_performed": false
+}

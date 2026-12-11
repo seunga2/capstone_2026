@@ -1,0 +1,5 @@
+﻿restroom_id,video_time_s,frame_index,track_id,direction,position_x,position_y,crossing_time_estimate_s,reason
+south,17.466666666666665,524,31,exit,1420.8646240234375,388.0677795410156,16.809783797873916,confirmed_origin -> finite_segment -> confirmed_destination
+south,31.2,936,36,entry,1499.2875366210938,332.7926330566406,30.96741596719524,confirmed_origin -> finite_segment -> confirmed_destination
+south,50.4,1512,50,entry,1497.9603881835938,335.5422058105469,49.2882247561398,confirmed_origin -> finite_segment -> confirmed_destination
+south,62.03333333333333,1861,77,exit,1474.4842529296875,395.485595703125,61.75382893699323,confirmed_origin -> finite_segment -> confirmed_destination

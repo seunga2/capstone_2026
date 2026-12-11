@@ -1,0 +1,9 @@
+﻿restroom_id,video_time_s,frame_index,track_id,direction,position_x,position_y,crossing_time_estimate_s,reason
+east,9.933333333333334,298,2,entry,883.3201599121094,407.2603454589844,9.330831175199576,confirmed_origin -> finite_segment -> confirmed_destination
+east,10.2,306,1,entry,916.1126098632812,383.72039794921875,9.7483742627257,confirmed_origin -> finite_segment -> confirmed_destination
+east,12.666666666666666,380,17,entry,899.8630065917969,395.4963073730469,12.195439683325233,confirmed_origin -> finite_segment -> confirmed_destination
+east,17.8,534,24,entry,894.0791015625,399.3697204589844,17.401313265073725,confirmed_origin -> finite_segment -> confirmed_destination
+east,21.9,657,41,entry,909.9343872070312,393.5885925292969,21.51107453152324,confirmed_origin -> finite_segment -> confirmed_destination
+east,55.266666666666666,1658,278,exit,965.1991882324219,404.08740234375,54.93887736346573,confirmed_origin -> finite_segment -> confirmed_destination
+east,64.3,1929,298,exit,954.914794921875,409.553955078125,63.75198437630047,confirmed_origin -> finite_segment -> confirmed_destination
+east,72.16666666666667,2165,322,exit,948.5694580078125,418.3951110839844,71.73198828300791,confirmed_origin -> finite_segment -> confirmed_destination

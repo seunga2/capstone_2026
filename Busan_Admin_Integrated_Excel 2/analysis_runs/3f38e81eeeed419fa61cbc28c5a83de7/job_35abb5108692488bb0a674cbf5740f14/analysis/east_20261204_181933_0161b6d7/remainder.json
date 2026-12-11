@@ -1,0 +1,41 @@
+{
+  "interval_start_s": 90.0,
+  "coverage_end_s": 90.0,
+  "record_interval_s": 1,
+  "duration_s": 0,
+  "last_frame_time_s": 89.96666666666667,
+  "entries": 0,
+  "exits": 0,
+  "last_state": {
+    "restroom_id": "east",
+    "source_time_s": 89.96666666666667,
+    "queue_geometry": {
+      "version": 2,
+      "candidate_dwell_s": 2.0,
+      "candidates": [],
+      "confirmed_roi_ids": [],
+      "points": [],
+      "candidate_count": 0,
+      "occluded_count": 0,
+      "suppressed_count": 0
+    },
+    "frame_index": 2699,
+    "entries": 5,
+    "exits": 3,
+    "waiting_observed": 0,
+    "waiting_grace": 0,
+    "waiting_candidate_observed": 0,
+    "waiting_confirmed_observed": 0,
+    "waiting_total": 0,
+    "grace_suppressed": 0,
+    "net_inflow": 2,
+    "inside_estimate": 5,
+    "measurement_status": "measuring;crossing_unconfirmed_recorded;observation_gap_reset_recorded",
+    "internal_waiting_estimate": 0,
+    "current_waiting_estimate": 0,
+    "total_queue_estimate": 0,
+    "available_stalls_estimate": 18,
+    "expected_wait_s": 4.565217391304348
+  },
+  "excluded_from_regular_csv": true
+}
