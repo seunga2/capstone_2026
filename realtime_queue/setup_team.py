@@ -132,7 +132,7 @@ def main():
     if not args.no_browser:
         opener=threading.Timer(1.5,webbrowser.open,args=(url,));opener.daemon=True;opener.start()
     if args.dashboard=='streamlit':
-        command=[sys.executable,'-B','-m','streamlit','run',str(ROOT/'streamlit_app.py'),
+        command=[sys.executable,'-B','-m','streamlit','run',str(ROOT/'streamlit_server.py'),
                  '--server.address=127.0.0.1','--server.port',str(port),'--server.headless=true']
     else:command=[sys.executable,'-B',str(ROOT/'web_app.py'),'--port',str(port)]
     return subprocess.call(command,cwd=ROOT,env=runtime_environment())

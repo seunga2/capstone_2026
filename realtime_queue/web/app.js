@@ -356,7 +356,7 @@ function render() {
   $('auto-distance-reverse').title='관측된 대기줄 방향만 사용합니다.';
   $('auto-distance').title=!lines.boundary||!lines.entry_direction||!lines.queue_start?'입퇴장선·입장 방향·대기 시작선을 먼저 지정하세요.':distanceKeys.some(key=>lines[key])?'거리선이 이미 있습니다. 자동 제안을 다시 받으려면 거리선을 지우세요.':'지금 화면 주변 몇 초를 집계 없이 추적해 대기 시작선에 이어 선 사람의 방향으로 거리선을 제안합니다.';
   for (const id of ['demo-loop','distance-mode','distance-5','distance-10','distance-15','include-internal-wait','inside','stalls','average','csv-enabled','csv-restroom','csv-video','csv-capture','csv-time-kind']) $(id).disabled = (jobBusy&&analysisMode) || demoStarting;
-  $('import-config').disabled=!ready||demoStarting||calibrationPosting;
+  $('import-config').disabled=!ready||!sourceHash||demoStarting||calibrationPosting;
   $('file').disabled=jobBusy||demoStarting;
   $('connect-stream').disabled=jobBusy||demoStarting;
   $('stream-url').disabled=jobBusy||demoStarting;
@@ -480,14 +480,14 @@ $('distance-mode').addEventListener('change',()=>{updateDistanceLabels();remembe
 distanceKeys.forEach(key=>$('distance-'+key).addEventListener('input',()=>{updateDistanceLabels();remember();}));
 ['inside','stalls','average'].forEach(id=>$(id).addEventListener('change',remember));
 $('import-config').addEventListener('change',async event=>{
-  const selected=event.target.files[0],token=generation;
+  const input=event.currentTarget,selected=input.files[0],token=generation;
   if(!selected)return;
   try {
     if(selected.size>1024*1024)throw new Error('설정 파일은 1MB 이하여야 합니다.');
     const draft=JSON.parse(await selected.text());
     if(token!==generation)throw new Error('영상이 변경됐습니다. 다시 불러와주세요.');
     restoreDraft(draft);
-  } catch(error){message(error.message);} finally {event.target.value='';}
+  } catch(error){message(error.message);} finally {input.value='';}
 });
 function resetMetrics() {
   for (const id of ['metric-tracks','metric-crossings','metric-inside','metric-queue','metric-wait','metric-source-time']) $(id).textContent='—';
