@@ -86,7 +86,7 @@ def prepare_current(manifest,args):
                      '--index-url','https://download.pytorch.org/whl/cu132'])
     # Import actual runtime dependencies, not just package names.
     checked([sys.executable,'-B','-c',
-             'import torch,torchvision,cv2,av,lap,ultralytics; '
+             'import torch,torchvision,cv2,av,lap,ultralytics,streamlit; '
              'print("Runtime ready; CUDA:",torch.cuda.is_available())'],env=runtime_environment())
     write_registry(manifest)
     print('Bundled videos and saved camera settings:')
@@ -107,7 +107,8 @@ def main():
     parser.add_argument('--prepare-only',action='store_true',help='Install and register bundled files without starting the server')
     parser.add_argument('--smoke-test',action='store_true',help='Also run two seconds of actual bundled video inference')
     parser.add_argument('--gpu',action='store_true',help='Install the validated CUDA 13.2 PyTorch build; CPU is the default')
-    parser.add_argument('--port',type=int,default=8875)
+    parser.add_argument('--dashboard',choices=('streamlit','web'),default='streamlit')
+    parser.add_argument('--port',type=int)
     parser.add_argument('--no-browser',action='store_true')
     parser.add_argument('--use-current-env',action='store_true',help='Advanced: use the current Python environment')
     parser.add_argument('--skip-install',action='store_true',help='Advanced: dependencies are already installed')
@@ -125,12 +126,16 @@ def main():
                                 *sys.argv[1:],'--use-current-env'],cwd=ROOT)
     prepare_current(manifest,args)
     if args.prepare_only:return 0
-    url=f'http://127.0.0.1:{args.port}/'
+    port=args.port or (8501 if args.dashboard=='streamlit' else 8875)
+    url=f'http://127.0.0.1:{port}/'
     print('Starting Queue Studio:',url,flush=True)
     if not args.no_browser:
         opener=threading.Timer(1.5,webbrowser.open,args=(url,));opener.daemon=True;opener.start()
-    return subprocess.call([sys.executable,'-B',str(ROOT/'web_app.py'),'--port',str(args.port)],
-                           cwd=ROOT,env=runtime_environment())
+    if args.dashboard=='streamlit':
+        command=[sys.executable,'-B','-m','streamlit','run',str(ROOT/'streamlit_app.py'),
+                 '--server.address=127.0.0.1','--server.port',str(port),'--server.headless=true']
+    else:command=[sys.executable,'-B',str(ROOT/'web_app.py'),'--port',str(port)]
+    return subprocess.call(command,cwd=ROOT,env=runtime_environment())
 
 
 if __name__=='__main__':

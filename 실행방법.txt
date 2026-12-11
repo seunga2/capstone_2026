@@ -16,6 +16,8 @@
    - Apple GPU(MPS)는 자동으로 사용합니다.
 
 [공통]
+기본 화면은 Streamlit 대시보드이며 http://127.0.0.1:8501/ 에서 열립니다.
+기존 웹 화면이 필요하면 START_WINDOWS.cmd --dashboard web 으로 실행합니다.
 3. 웹 화면에서 영상을 고릅니다.
    - samples\video2.mp4: 저장된 선(video2.camera.json)으로 바로 시작할 수 있습니다.
    - samples\video1.mov (카카오 8분): 저장된 선이 없으니 화면에서 선을 그린 뒤 시작합니다.

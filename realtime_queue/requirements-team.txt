@@ -6,3 +6,4 @@ ultralytics==8.4.228
 opencv-python==5.1.0.95
 lap==0.5.14
 av==19.0.2
+streamlit==1.68.0

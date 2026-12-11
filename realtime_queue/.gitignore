@@ -14,6 +14,6 @@ headless_*/
 source_registry.local.json
 uploads/
 *.log
-
-# Large local demonstration source, supplied separately.
-samples/video1.mov
+.streamlit/secrets.toml
+.playwright-cli/
+output/playwright/

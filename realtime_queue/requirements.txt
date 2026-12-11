@@ -1,1 +1,1 @@
--r ../cctv-analysis/requirements.txt
+-r requirements-team.txt
