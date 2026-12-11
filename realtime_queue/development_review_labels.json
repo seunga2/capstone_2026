@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "reviewer": "assistant visual review of unmasked source frames and a boundary motion strip; not independently confirmed by the user",
+  "scope": "Development audit only. Both cameras have already been used for rule tuning. Full queue totals and real wait times remain unknown.",
+  "samples": [
+    {
+      "key": "kakao",
+      "camera_id": "street_view_kakao",
+      "source_sha256": "4b0835f7e8eefffb43548974b9e641b0c378757dd83f5a1b60fdbfa214049872",
+      "time_s": 29.958333333333332,
+      "minimum_people": 12,
+      "full_queue_people": null,
+      "reference_points_kind": "heads of distinct clearly visible people in the queue; not detector boxes",
+      "reference_points": [[690,269],[711,271],[730,275],[758,284],[789,298],[890,378],[921,382],[949,406],[992,418],[987,440],[1038,452],[1094,489]],
+      "entry_exit_complete": false
+    },
+    {
+      "key": "ire",
+      "camera_id": "street_view_ire",
+      "source_sha256": "a449e038d325d861d16e03227755fe4916cb02d721ac6e1af077d8afbd2d820d",
+      "time_s": 29.966666666666665,
+      "minimum_people": 10,
+      "full_queue_people": null,
+      "reference_points_kind": "visible queue members previously reviewed independently of the admission change",
+      "reference_points": [[688,636],[723,590],[555,738],[646,698],[602,723],[542,781],[700,596],[392,900],[464,807],[768,533]],
+      "entry_exit_complete": false
+    }
+  ],
+  "event_reviews": [
+    {
+      "key": "ire",
+      "interval": {"start_s": 8, "end_s": 13.5},
+      "entry_exit_complete": true,
+      "entry_exit_events": [{"type":"entry","time_s":10.75,"time_uncertainty_s":0.25}],
+      "notes": "Red-shirted person crosses the user's finite boundary toward the door between 10.5 and 11.0 seconds. Midpoint label has 0.25s visual timing uncertainty. This is one short reviewed interval, not whole-video event truth."
+    }
+  ],
+  "editing_notes": "The CCTV clock jumps between sampled frames, including Ire between 15s and 20s and Kakao between 10s and 15s. These edited clips do not establish continuous real waiting durations. No actual-wait samples are labelled."
+}

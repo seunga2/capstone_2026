@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Queue Studio · CCTV 분석 설정</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header><a class="brand" href="/">Q<span>Queue Studio</span></a><span class="local">LOCAL WORKSPACE</span></header>
+  <main>
+    <section class="intro"><div><p class="eyebrow">REALTIME CCTV ANALYTICS</p><h1>기준선을 먼저 정하고, 분석하세요.</h1><p>영상에 기준선을 설정하고 입퇴장·대기 현황을 실시간으로 확인하세요.</p></div><span class="badge">실시간 분석</span></section>
+    <div class="workspace">
+      <section class="viewer-panel" aria-label="영상 설정">
+        <div class="panel-heading"><h2>영상 미리보기</h2><span id="resolution">영상 대기 중</span></div>
+        <label class="file-picker">영상 선택<input id="file" type="file" accept="video/*"><span id="upload-limit">MP4 · MOV · M4V · WEBM</span></label>
+        <div class="analysis-actions"><label>CCTV 영상 주소<input id="stream-url" type="password" autocomplete="off" placeholder="rtsp://… 또는 https://…" aria-label="CCTV 영상 주소"></label><button id="connect-stream">CCTV 연결</button></div>
+        <p class="hint">접근 권한이 있는 RTSP·RTSPS·HTTP(S) 영상 주소를 입력하세요. 서버가 영상을 읽어 분석합니다. 웹페이지 주소는 지원하지 않습니다.</p>
+        <div class="stage" id="stage">
+          <div id="empty"><span class="empty-icon">＋</span><h3>분석할 영상을 선택하세요</h3><p>선택한 영상은 이 PC의 분석 서버에서 처리됩니다.</p></div>
+          <video id="video" playsinline preload="metadata" hidden></video>
+          <img id="live-preview" alt="CCTV 분석 영상" style="width:100%;height:100%;object-fit:contain" hidden>
+          <svg id="overlay" aria-label="영상 위 기준선 그리기" hidden><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#45d9bb"/></marker></defs><g id="drawings"></g><g id="tracked-boxes" pointer-events="none"></g></svg>
+        </div>
+        <div class="playback"><button id="play" disabled>재생</button><input id="seek" type="range" min="0" max="1" step="0.01" value="0" aria-label="재생 위치" disabled><span id="time">00:00 / 00:00</span></div>
+        <p class="status" id="status" role="status" aria-live="polite">영상을 선택하면 선 그리기를 시작할 수 있습니다.</p>
+        <section class="analysis-panel" aria-label="모델 분석 결과">
+          <div class="panel-heading"><h2>모델 분석</h2><span id="job-state" role="status" aria-live="polite">대기</span></div>
+          <div class="analysis-actions"><label><input id="demo-loop" type="checkbox"> 영상 반복 재생</label><button id="analyze" class="primary" disabled>분석 시작 / 다시 시작</button><button id="stop-analysis" disabled>분석 중지</button><button id="retry-analysis" hidden>상태 다시 연결</button></div>
+          <p id="demo-state" class="hint">영상 선택 시 사람 추적이 자동으로 시작됩니다. 추적 중에도 기준선을 설정할 수 있습니다.</p>
+          <p id="analysis-hint" class="hint">추적은 원본 속도로 계속하고 결과 화면은 최대 초당 5회 갱신합니다. 설정 적용은 다음 처리 프레임부터 반영되며 지난 결과를 재분석하지 않습니다.</p>
+          <div class="metrics"><div><span>표시된 대기자</span><strong id="metric-tracks">—</strong></div><div><span>관측 입장</span><strong id="metric-crossings">—</strong></div><div><span>내부 인원 추정</span><strong id="metric-inside">—</strong></div><div><span>대기 인원 추정</span><strong id="metric-queue">—</strong></div><div><span>예상 대기시간</span><strong id="metric-wait">—</strong></div><div><span>결과 영상 시각</span><strong id="metric-source-time">—</strong></div></div>
+          <p class="hint">대기자만 박스 표시 · 초록: 체류 확인 · 노랑: 대기 추정. 일반 보행자·판정 대기·중복 ID는 숨깁니다.</p>
+          <p id="distance-result" class="hint">거리별 관측 인원: 미산정</p>
+          <p id="csv-status" class="hint">CSV 자동 저장: 분석 시작 시 생성</p><div class="analysis-actions"><a id="csv-download" role="button" hidden style="display:inline-block;background:var(--mint);color:#08241e;border-radius:9px;padding:9px 16px;font-weight:700;font-size:14px;text-decoration:none;margin:0 0 12px">CSV 다운로드</a></div><div id="csv-files" aria-label="누적 CSV 다운로드"></div>
+          <p id="analysis-reason" class="status" role="status" aria-live="polite"></p>
+        </section>
+        <div class="notice"><strong>정확도 검증 전 · 추정값 포함</strong><span>대기시간은 대기자의 거리 구간 기준입니다. 내부 인원 반영을 켜면 내부 인원·칸 수·평균 이용시간 기준으로 계산합니다.</span></div>
+      </section>
+      <aside class="settings">
+        <div class="panel-heading"><h2>기준선 설정</h2><span id="progress">0 / 6</span></div>
+        <label class="field">거리 설정 방식<select id="distance-mode"><option value="measured">실측 거리</option><option value="user_defined">사용자 지정 거리</option></select></label>
+        <p id="distance-note" class="hint">현장에서 확인한 거리를 입력하세요.</p>
+        <button id="auto-distance" disabled>임의 거리선 자동 제안</button>
+        <button id="apply-proposal" disabled>제안 적용 · 추적 계속</button>
+        <button id="apply-calibration" disabled>현재 기준선 적용</button>
+        <p id="proposal-status" class="hint">입퇴장선·입장 방향·대기 시작선을 지정하면 5/10/15m 거리선을 자동으로 표시합니다. 버튼은 자동 표시가 실패했을 때 다시 제안받는 보조 수단입니다.</p>
+        <p id="calibration-state" class="hint">아직 적용한 설정이 없습니다.</p>
+        <label><input id="auto-distance-reverse" type="checkbox"> 반대 방향으로 제안</label>
+        <p class="hint">영상을 선택하면 첫 화면에서 멈춰 있고 분석·CSV는 돌지 않습니다. 입퇴장선·입장 방향·대기 시작선을 지정하면 지금 화면 주변 몇 초만 집계 없이 추적해 대기 시작선에 이어 선 사람의 방향으로 거리선 3개를 자동으로 표시합니다. 선이 모두 정해지면 ‘분석 시작’을 눌러 처음부터 분석합니다. 임의 미터값은 실측 거리가 아닙니다.</p>
+        <p class="hint">항목 선택 후 영상에서 두 점을 누르세요.<br>방향 화살표는 외부에서 내부로 그립니다.</p>
+        <div class="tools" id="tools">
+          <button data-tool="boundary" class="tool active" aria-pressed="true" disabled><i class="swatch boundary"></i><span>입퇴장 판별선</span><b>미설정</b></button>
+          <button data-tool="entry_direction" class="tool" aria-pressed="false" disabled><i class="swatch direction"></i><span>입장 방향</span><b>미설정</b></button>
+          <button data-tool="queue_start" class="tool" aria-pressed="false" disabled><i class="swatch start"></i><span>대기 시작선 · 0m</span><b>미설정</b></button>
+          <button data-tool="5" class="tool" aria-pressed="false" disabled><i class="swatch five"></i><span>5m 기준선</span><b>미설정</b></button>
+          <button data-tool="10" class="tool" aria-pressed="false" disabled><i class="swatch ten"></i><span>10m 기준선</span><b>미설정</b></button>
+          <button data-tool="15" class="tool" aria-pressed="false" disabled><i class="swatch fifteen"></i><span>15m 기준선</span><b>미설정</b></button>
+        </div>
+        <fieldset class="distance-values"><legend>대기 시작선에서 각 기준선까지</legend>
+          <label>거리선 1 <input id="distance-5" type="number" min="0.1" step="any" value="5" aria-label="거리선 1 미터값"><span>m</span></label>
+          <label>거리선 2 <input id="distance-10" type="number" min="0.1" step="any" value="10" aria-label="거리선 2 미터값"><span>m</span></label>
+          <label>거리선 3 <input id="distance-15" type="number" min="0.1" step="any" value="15" aria-label="거리선 3 미터값"><span>m</span></label>
+        </fieldset>
+        <div class="edit-actions"><button id="undo" disabled>선택 선 지우기</button><button id="reset" disabled>모두 초기화</button></div>
+        <div class="divider"></div><h2>대기시간 기준값</h2><p class="hint">현재 설정과 함께 저장합니다.</p>
+        <label><input id="include-internal-wait" type="checkbox"> 예상 대기시간에 내부 인원 반영</label>
+        <p id="wait-mode-note" class="hint">OFF: 거리 기준 · 5분 미만 / 5분 이상 / 10분 이상 / 15분 이상</p>
+        <div id="internal-wait-fields" hidden>
+        <label class="field">초기 내부 인원 <input id="inside" type="number" min="0" step="1" placeholder="모르면 비워두세요"></label>
+        <label class="field">사용 가능한 칸 수 <input id="stalls" type="number" min="1" step="1" placeholder="예: 5"></label>
+        <label class="field">평균 이용시간 <div class="input-unit"><input id="average" type="number" min="1" step="1" placeholder="예: 180"><span>초</span></div></label>
+        </div>
+        <fieldset class="csv-settings"><legend>1분 단위 CSV 이력</legend>
+          <label class="csv-enable"><input id="csv-enabled" type="checkbox" checked> CSV 자동 저장</label>
+          <label>화장실 ID<input id="csv-restroom" type="text" maxlength="128" placeholder="비우면 TOILET_A"></label>
+          <label>화장실 영상 ID<input id="csv-video" type="text" maxlength="128" placeholder="비우면 영상 파일 이름"></label>
+          <label>촬영 시작시각 (한국시간)<input id="csv-capture" type="datetime-local" step="1"></label>
+          <label>촬영시각 구분<select id="csv-time-kind"><option value="virtual">모의 시각 (반복 재생)</option><option value="real">실제 촬영시각 (반복 OFF)</option></select></label>
+          <p class="footnote">CSV는 기본으로 켜져 있고 분석 시작과 동시에 파일이 만들어집니다. 영상 시각 기준 매 60초마다 한 행씩 누적하고(파일당 60개 분 구간), 영상이 끝나거나 분석을 중지하면 남은 구간을 ‘부분구간’으로 넣어 완성합니다. ID를 비우면 TOILET_A·영상 파일 이름, 시각을 비우면 분석 시작 시각을 씁니다. 반복 재생은 모의 시각만 사용하며, 반복 중에는 중지할 때 완성됩니다.</p>
+        </fieldset>
+        <button id="save" class="primary" disabled>설정 JSON 저장</button>
+        <label class="import-picker">설정 JSON 불러오기<input id="import-config" type="file" accept=".json,application/json"></label>
+        <p class="footnote">5·10·15m가 기본값입니다. 사용자 지정 거리는 실측값이 아닙니다. 대기 시작선부터의 거리이며, 선 사이 자동 보간은 하지 않습니다. 미완성 설정도 초안으로 저장할 수 있습니다.</p>
+      </aside>
+    </div>
+  </main>
+  <footer>Queue Studio<span>영상 입력 · 수동 설정 · 실시간 분석</span></footer>
+</body>
+</html>

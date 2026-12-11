@@ -1,0 +1,583 @@
+{
+  "scope": "Partial seen-camera development review; not complete queue truth or held-out accuracy",
+  "change": "Retain currently observed mature prior queue members as connection anchors when the head disappears. Never add unseen people, carry across resets, or admit never-connected groups.",
+  "before": {
+    "status": "evaluated",
+    "evaluated_split": "development",
+    "camera_count": 2,
+    "per_camera": {
+      "street_view_ire": {
+        "event_f1": 1.0,
+        "queue_mae_people": null,
+        "queue_coverage": null,
+        "wait_mae_s": null,
+        "wait_coverage": null
+      },
+      "street_view_kakao": {
+        "event_f1": null,
+        "queue_mae_people": null,
+        "queue_coverage": null,
+        "wait_mae_s": null,
+        "wait_coverage": null
+      }
+    },
+    "sequences": [
+      {
+        "sequence_id": "kakao_visible_minimum",
+        "camera_id": "street_view_kakao",
+        "split": "fit",
+        "entry_exit": null,
+        "queue_people": {
+          "ground_truth_samples": 0,
+          "scored_samples": 0,
+          "coverage": null,
+          "mae": null,
+          "bias": null,
+          "max_absolute_error": null,
+          "scope": "external_waiting",
+          "units": "people"
+        },
+        "visible_queue_minimum_review": {
+          "reviewed_samples": 1,
+          "scored_samples": 1,
+          "minimum_unrepresented_people": 4,
+          "samples": [
+            {
+              "time_s": 29.958333333333332,
+              "reviewed_visible_minimum": 12,
+              "observed_queue_candidates": 8,
+              "minimum_unrepresented_people": 4
+            }
+          ],
+          "scope": "Visible minimum count audit; zero shortfall does not prove total-count accuracy or absence of false positives"
+        },
+        "wait_time": {
+          "ground_truth_samples": 0,
+          "scored_samples": 0,
+          "coverage": null,
+          "mae": null,
+          "bias": null,
+          "max_absolute_error": null,
+          "units": "seconds",
+          "censored_samples": 0,
+          "target": "Remaining time until service START at the prediction timestamp; own service duration excluded"
+        },
+        "synthetic": false
+      },
+      {
+        "sequence_id": "ire_visible_minimum",
+        "camera_id": "street_view_ire",
+        "split": "fit",
+        "entry_exit": null,
+        "queue_people": {
+          "ground_truth_samples": 0,
+          "scored_samples": 0,
+          "coverage": null,
+          "mae": null,
+          "bias": null,
+          "max_absolute_error": null,
+          "scope": "external_waiting",
+          "units": "people"
+        },
+        "visible_queue_minimum_review": {
+          "reviewed_samples": 1,
+          "scored_samples": 1,
+          "minimum_unrepresented_people": 0,
+          "samples": [
+            {
+              "time_s": 29.966666666666665,
+              "reviewed_visible_minimum": 10,
+              "observed_queue_candidates": 12,
+              "minimum_unrepresented_people": 0
+            }
+          ],
+          "scope": "Visible minimum count audit; zero shortfall does not prove total-count accuracy or absence of false positives"
+        },
+        "wait_time": {
+          "ground_truth_samples": 0,
+          "scored_samples": 0,
+          "coverage": null,
+          "mae": null,
+          "bias": null,
+          "max_absolute_error": null,
+          "units": "seconds",
+          "censored_samples": 0,
+          "target": "Remaining time until service START at the prediction timestamp; own service duration excluded"
+        },
+        "synthetic": false
+      },
+      {
+        "sequence_id": "ire_reviewed_passage",
+        "camera_id": "street_view_ire",
+        "split": "fit",
+        "entry_exit": {
+          "true_positive": 1,
+          "duplicate_or_extra_events": 0,
+          "missed_events": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "matched_event_time_mae_s": 0.11666666666666714,
+          "event_output_frames": 165,
+          "prediction_frames": 165,
+          "minute_entry_mae": 0.0,
+          "minute_exit_mae": 0.0,
+          "windows": [
+            {
+              "start_s": 8,
+              "end_s": 13.5,
+              "entry": {
+                "truth": 1,
+                "observed_prediction": 1,
+                "error": 0
+              },
+              "exit": {
+                "truth": 0,
+                "observed_prediction": 0,
+                "error": 0
+              }
+            }
+          ],
+          "status": "scored"
+        },
+        "queue_people": {
+          "ground_truth_samples": 0,
+          "scored_samples": 0,
+          "coverage": null,
+          "mae": null,
+          "bias": null,
+          "max_absolute_error": null,
+          "scope": "external_waiting",
+          "units": "people"
+        },
+        "visible_queue_minimum_review": {
+          "reviewed_samples": 0,
+          "scored_samples": 0,
+          "minimum_unrepresented_people": null,
+          "samples": [],
+          "scope": "Visible minimum count audit; zero shortfall does not prove total-count accuracy or absence of false positives"
+        },
+        "wait_time": {
+          "ground_truth_samples": 0,
+          "scored_samples": 0,
+          "coverage": null,
+          "mae": null,
+          "bias": null,
+          "max_absolute_error": null,
+          "units": "seconds",
+          "censored_samples": 0,
+          "target": "Remaining time until service START at the prediction timestamp; own service duration excluded"
+        },
+        "synthetic": false
+      }
+    ],
+    "evaluation_context": "seen-camera development audit; not held-out accuracy",
+    "common_model_signature": "8e11f45c10b7e7dd4a86125008d0e3dadfceb0ea438f34398727d617576d74f4",
+    "generalization_established": false,
+    "scope": "Operational events, queue counts and service-start wait; no person-box accuracy substituted",
+    "limitations": [
+      "Camera identities and label review are declared provenance, not independently verified by code",
+      "Missing predictions remain missing; MAE must be read with coverage",
+      "This evaluator alone does not establish acceptable real-world accuracy"
+    ],
+    "reviewer": "assistant visual review of unmasked source frames and a boundary motion strip; not independently confirmed by the user",
+    "editing_notes": "The CCTV clock jumps between sampled frames, including Ire between 15s and 20s and Kakao between 10s and 15s. These edited clips do not establish continuous real waiting durations. No actual-wait samples are labelled.",
+    "prediction_mode": "current-rule replay of recorded observations, not fresh detector inference"
+  },
+  "after_same_observations": {
+    "status": "evaluated",
+    "evaluated_split": "development",
+    "camera_count": 2,
+    "per_camera": {
+      "street_view_ire": {
+        "event_f1": 1.0,
+        "queue_mae_people": null,
+        "queue_coverage": null,
+        "wait_mae_s": null,
+        "wait_coverage": null
+      },
+      "street_view_kakao": {
+        "event_f1": null,
+        "queue_mae_people": null,
+        "queue_coverage": null,
+        "wait_mae_s": null,
+        "wait_coverage": null
+      }
+    },
+    "sequences": [
+      {
+        "sequence_id": "kakao_visible_minimum",
+        "camera_id": "street_view_kakao",
+        "split": "fit",
+        "entry_exit": null,
+        "queue_people": {
+          "ground_truth_samples": 0,
+          "scored_samples": 0,
+          "coverage": null,
+          "mae": null,
+          "bias": null,
+          "max_absolute_error": null,
+          "scope": "external_waiting",
+          "units": "people"
+        },
+        "visible_queue_minimum_review": {
+          "reviewed_samples": 1,
+          "scored_samples": 1,
+          "minimum_unrepresented_people": 1,
+          "samples": [
+            {
+              "time_s": 29.958333333333332,
+              "reviewed_visible_minimum": 12,
+              "observed_queue_candidates": 11,
+              "minimum_unrepresented_people": 1
+            }
+          ],
+          "scope": "Visible minimum count audit; zero shortfall does not prove total-count accuracy or absence of false positives"
+        },
+        "wait_time": {
+          "ground_truth_samples": 0,
+          "scored_samples": 0,
+          "coverage": null,
+          "mae": null,
+          "bias": null,
+          "max_absolute_error": null,
+          "units": "seconds",
+          "censored_samples": 0,
+          "target": "Remaining time until service START at the prediction timestamp; own service duration excluded"
+        },
+        "synthetic": false
+      },
+      {
+        "sequence_id": "ire_visible_minimum",
+        "camera_id": "street_view_ire",
+        "split": "fit",
+        "entry_exit": null,
+        "queue_people": {
+          "ground_truth_samples": 0,
+          "scored_samples": 0,
+          "coverage": null,
+          "mae": null,
+          "bias": null,
+          "max_absolute_error": null,
+          "scope": "external_waiting",
+          "units": "people"
+        },
+        "visible_queue_minimum_review": {
+          "reviewed_samples": 1,
+          "scored_samples": 1,
+          "minimum_unrepresented_people": 0,
+          "samples": [
+            {
+              "time_s": 29.966666666666665,
+              "reviewed_visible_minimum": 10,
+              "observed_queue_candidates": 12,
+              "minimum_unrepresented_people": 0
+            }
+          ],
+          "scope": "Visible minimum count audit; zero shortfall does not prove total-count accuracy or absence of false positives"
+        },
+        "wait_time": {
+          "ground_truth_samples": 0,
+          "scored_samples": 0,
+          "coverage": null,
+          "mae": null,
+          "bias": null,
+          "max_absolute_error": null,
+          "units": "seconds",
+          "censored_samples": 0,
+          "target": "Remaining time until service START at the prediction timestamp; own service duration excluded"
+        },
+        "synthetic": false
+      },
+      {
+        "sequence_id": "ire_reviewed_passage",
+        "camera_id": "street_view_ire",
+        "split": "fit",
+        "entry_exit": {
+          "true_positive": 1,
+          "duplicate_or_extra_events": 0,
+          "missed_events": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "matched_event_time_mae_s": 0.11666666666666714,
+          "event_output_frames": 165,
+          "prediction_frames": 165,
+          "minute_entry_mae": 0.0,
+          "minute_exit_mae": 0.0,
+          "windows": [
+            {
+              "start_s": 8,
+              "end_s": 13.5,
+              "entry": {
+                "truth": 1,
+                "observed_prediction": 1,
+                "error": 0
+              },
+              "exit": {
+                "truth": 0,
+                "observed_prediction": 0,
+                "error": 0
+              }
+            }
+          ],
+          "status": "scored"
+        },
+        "queue_people": {
+          "ground_truth_samples": 0,
+          "scored_samples": 0,
+          "coverage": null,
+          "mae": null,
+          "bias": null,
+          "max_absolute_error": null,
+          "scope": "external_waiting",
+          "units": "people"
+        },
+        "visible_queue_minimum_review": {
+          "reviewed_samples": 0,
+          "scored_samples": 0,
+          "minimum_unrepresented_people": null,
+          "samples": [],
+          "scope": "Visible minimum count audit; zero shortfall does not prove total-count accuracy or absence of false positives"
+        },
+        "wait_time": {
+          "ground_truth_samples": 0,
+          "scored_samples": 0,
+          "coverage": null,
+          "mae": null,
+          "bias": null,
+          "max_absolute_error": null,
+          "units": "seconds",
+          "censored_samples": 0,
+          "target": "Remaining time until service START at the prediction timestamp; own service duration excluded"
+        },
+        "synthetic": false
+      }
+    ],
+    "evaluation_context": "seen-camera development audit; not held-out accuracy",
+    "common_model_signature": "2113ff611dab1fd94ff54dbf5446493adc96d40a2e4a0bcf829593e3c6a21c7a",
+    "generalization_established": false,
+    "scope": "Operational events, queue counts and service-start wait; no person-box accuracy substituted",
+    "limitations": [
+      "Camera identities and label review are declared provenance, not independently verified by code",
+      "Missing predictions remain missing; MAE must be read with coverage",
+      "This evaluator alone does not establish acceptable real-world accuracy"
+    ],
+    "reviewer": "assistant visual review of unmasked source frames and a boundary motion strip; not independently confirmed by the user",
+    "editing_notes": "The CCTV clock jumps between sampled frames, including Ire between 15s and 20s and Kakao between 10s and 15s. These edited clips do not establish continuous real waiting durations. No actual-wait samples are labelled.",
+    "prediction_mode": "current-rule replay of recorded observations, not fresh detector inference"
+  },
+  "fresh_inference": {
+    "status": "evaluated",
+    "evaluated_split": "development",
+    "camera_count": 2,
+    "per_camera": {
+      "street_view_ire": {
+        "event_f1": 1.0,
+        "queue_mae_people": null,
+        "queue_coverage": null,
+        "wait_mae_s": null,
+        "wait_coverage": null
+      },
+      "street_view_kakao": {
+        "event_f1": null,
+        "queue_mae_people": null,
+        "queue_coverage": null,
+        "wait_mae_s": null,
+        "wait_coverage": null
+      }
+    },
+    "sequences": [
+      {
+        "sequence_id": "kakao_visible_minimum",
+        "camera_id": "street_view_kakao",
+        "split": "fit",
+        "entry_exit": null,
+        "queue_people": {
+          "ground_truth_samples": 0,
+          "scored_samples": 0,
+          "coverage": null,
+          "mae": null,
+          "bias": null,
+          "max_absolute_error": null,
+          "scope": "external_waiting",
+          "units": "people"
+        },
+        "visible_queue_minimum_review": {
+          "reviewed_samples": 1,
+          "scored_samples": 1,
+          "minimum_unrepresented_people": 1,
+          "samples": [
+            {
+              "time_s": 29.958333333333332,
+              "reviewed_visible_minimum": 12,
+              "observed_queue_candidates": 11,
+              "minimum_unrepresented_people": 1
+            }
+          ],
+          "scope": "Visible minimum count audit; zero shortfall does not prove total-count accuracy or absence of false positives"
+        },
+        "wait_time": {
+          "ground_truth_samples": 0,
+          "scored_samples": 0,
+          "coverage": null,
+          "mae": null,
+          "bias": null,
+          "max_absolute_error": null,
+          "units": "seconds",
+          "censored_samples": 0,
+          "target": "Remaining time until service START at the prediction timestamp; own service duration excluded"
+        },
+        "synthetic": false
+      },
+      {
+        "sequence_id": "ire_visible_minimum",
+        "camera_id": "street_view_ire",
+        "split": "fit",
+        "entry_exit": null,
+        "queue_people": {
+          "ground_truth_samples": 0,
+          "scored_samples": 0,
+          "coverage": null,
+          "mae": null,
+          "bias": null,
+          "max_absolute_error": null,
+          "scope": "external_waiting",
+          "units": "people"
+        },
+        "visible_queue_minimum_review": {
+          "reviewed_samples": 1,
+          "scored_samples": 1,
+          "minimum_unrepresented_people": 0,
+          "samples": [
+            {
+              "time_s": 29.966666666666665,
+              "reviewed_visible_minimum": 10,
+              "observed_queue_candidates": 12,
+              "minimum_unrepresented_people": 0
+            }
+          ],
+          "scope": "Visible minimum count audit; zero shortfall does not prove total-count accuracy or absence of false positives"
+        },
+        "wait_time": {
+          "ground_truth_samples": 0,
+          "scored_samples": 0,
+          "coverage": null,
+          "mae": null,
+          "bias": null,
+          "max_absolute_error": null,
+          "units": "seconds",
+          "censored_samples": 0,
+          "target": "Remaining time until service START at the prediction timestamp; own service duration excluded"
+        },
+        "synthetic": false
+      },
+      {
+        "sequence_id": "ire_reviewed_passage",
+        "camera_id": "street_view_ire",
+        "split": "fit",
+        "entry_exit": {
+          "true_positive": 1,
+          "duplicate_or_extra_events": 0,
+          "missed_events": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "matched_event_time_mae_s": 0.11666666666666714,
+          "event_output_frames": 164,
+          "prediction_frames": 164,
+          "minute_entry_mae": 0.0,
+          "minute_exit_mae": 0.0,
+          "windows": [
+            {
+              "start_s": 8,
+              "end_s": 13.5,
+              "entry": {
+                "truth": 1,
+                "observed_prediction": 1,
+                "error": 0
+              },
+              "exit": {
+                "truth": 0,
+                "observed_prediction": 0,
+                "error": 0
+              }
+            }
+          ],
+          "status": "scored"
+        },
+        "queue_people": {
+          "ground_truth_samples": 0,
+          "scored_samples": 0,
+          "coverage": null,
+          "mae": null,
+          "bias": null,
+          "max_absolute_error": null,
+          "scope": "external_waiting",
+          "units": "people"
+        },
+        "visible_queue_minimum_review": {
+          "reviewed_samples": 0,
+          "scored_samples": 0,
+          "minimum_unrepresented_people": null,
+          "samples": [],
+          "scope": "Visible minimum count audit; zero shortfall does not prove total-count accuracy or absence of false positives"
+        },
+        "wait_time": {
+          "ground_truth_samples": 0,
+          "scored_samples": 0,
+          "coverage": null,
+          "mae": null,
+          "bias": null,
+          "max_absolute_error": null,
+          "units": "seconds",
+          "censored_samples": 0,
+          "target": "Remaining time until service START at the prediction timestamp; own service duration excluded"
+        },
+        "synthetic": false
+      }
+    ],
+    "evaluation_context": "seen-camera development audit; not held-out accuracy",
+    "common_model_signature": "2113ff611dab1fd94ff54dbf5446493adc96d40a2e4a0bcf829593e3c6a21c7a",
+    "generalization_established": false,
+    "scope": "Operational events, queue counts and service-start wait; no person-box accuracy substituted",
+    "limitations": [
+      "Camera identities and label review are declared provenance, not independently verified by code",
+      "Missing predictions remain missing; MAE must be read with coverage",
+      "This evaluator alone does not establish acceptable real-world accuracy"
+    ],
+    "reviewer": "assistant visual review of unmasked source frames and a boundary motion strip; not independently confirmed by the user",
+    "editing_notes": "The CCTV clock jumps between sampled frames, including Ire between 15s and 20s and Kakao between 10s and 15s. These edited clips do not establish continuous real waiting durations. No actual-wait samples are labelled.",
+    "prediction_mode": "current-rule replay of recorded observations, not fresh detector inference"
+  },
+  "fresh_runtime": {
+    "kakao": {
+      "frames_processed": 720,
+      "frames_replaced": 0,
+      "reset_frames": [
+        261,
+        565,
+        619
+      ],
+      "overall_paced_fps": 24.01312917837828,
+      "adapter_compute_fps": 50.62316269580976,
+      "device": "cuda:0",
+      "imgsz": 1280,
+      "model_signature": "2113ff611dab1fd94ff54dbf5446493adc96d40a2e4a0bcf829593e3c6a21c7a"
+    },
+    "ire": {
+      "frames_processed": 899,
+      "frames_replaced": 1,
+      "reset_frames": [
+        291
+      ],
+      "overall_paced_fps": 29.975009311258177,
+      "adapter_compute_fps": 48.80516593388686,
+      "device": "cuda:0",
+      "imgsz": 1280,
+      "model_signature": "2113ff611dab1fd94ff54dbf5446493adc96d40a2e4a0bcf829593e3c6a21c7a"
+    }
+  },
+  "tests_passed": 14,
+  "known_remaining_issue": "Kakao visible minimum is 12; estimated candidates are 11, so at least one reviewed person remains unrepresented."
+}

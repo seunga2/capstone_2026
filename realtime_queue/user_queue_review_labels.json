@@ -1,0 +1,325 @@
+{
+ "schema_version": 1,
+ "reviewer": "user (팟치), answered in the project thread on 2026-12-07 from numbered review crops",
+ "scope": "Partial user labels for people the engine held as post-walk pending. Not full queue truth. Coordinates are review data only and must never enter rules.",
+ "observations": "outputs/fresh_v20_1280/<camera>/frames.jsonl (local, yolo11n imgsz 1280)",
+ "items": [
+  {
+   "number": 1,
+   "camera": "kakao",
+   "source_sha256": "4b0835f7e8eefffb43548974b9e641b0c378757dd83f5a1b60fdbfa214049872",
+   "time_s": 3.1666666666666665,
+   "frame": 77,
+   "observed_track_id": 10,
+   "xyxy": [
+    814.6,
+    332.1,
+    834.1,
+    390.6
+   ],
+   "engine_state_v20": "post_walk_pending",
+   "user_label": "queue"
+  },
+  {
+   "number": 2,
+   "camera": "kakao",
+   "source_sha256": "4b0835f7e8eefffb43548974b9e641b0c378757dd83f5a1b60fdbfa214049872",
+   "time_s": 3.1666666666666665,
+   "frame": 77,
+   "observed_track_id": 15,
+   "xyxy": [
+    887.4,
+    385.8,
+    916.4,
+    447.9
+   ],
+   "engine_state_v20": "post_walk_pending",
+   "user_label": "queue"
+  },
+  {
+   "number": 3,
+   "camera": "kakao",
+   "source_sha256": "4b0835f7e8eefffb43548974b9e641b0c378757dd83f5a1b60fdbfa214049872",
+   "time_s": 3.1666666666666665,
+   "frame": 77,
+   "observed_track_id": 32,
+   "xyxy": [
+    865.7,
+    339.1,
+    888.3,
+    398.9
+   ],
+   "engine_state_v20": "post_walk_pending",
+   "user_label": "queue"
+  },
+  {
+   "number": 4,
+   "camera": "kakao",
+   "source_sha256": "4b0835f7e8eefffb43548974b9e641b0c378757dd83f5a1b60fdbfa214049872",
+   "time_s": 3.1666666666666665,
+   "frame": 77,
+   "observed_track_id": 124,
+   "xyxy": [
+    786.9,
+    304.1,
+    815.0,
+    358.5
+   ],
+   "engine_state_v20": "post_walk_pending",
+   "user_label": "queue"
+  },
+  {
+   "number": 5,
+   "camera": "kakao",
+   "source_sha256": "4b0835f7e8eefffb43548974b9e641b0c378757dd83f5a1b60fdbfa214049872",
+   "time_s": 3.1666666666666665,
+   "frame": 77,
+   "observed_track_id": 177,
+   "xyxy": [
+    939.7,
+    300.2,
+    978.4,
+    383.3
+   ],
+   "engine_state_v20": "post_walk_pending",
+   "user_label": "not_queue"
+  },
+  {
+   "number": 6,
+   "camera": "kakao",
+   "source_sha256": "4b0835f7e8eefffb43548974b9e641b0c378757dd83f5a1b60fdbfa214049872",
+   "time_s": 16.416666666666668,
+   "frame": 395,
+   "observed_track_id": 2,
+   "xyxy": [
+    993.0,
+    430.0,
+    1027.1,
+    501.5
+   ],
+   "engine_state_v20": "post_walk_pending",
+   "user_label": "queue"
+  },
+  {
+   "number": 7,
+   "camera": "kakao",
+   "source_sha256": "4b0835f7e8eefffb43548974b9e641b0c378757dd83f5a1b60fdbfa214049872",
+   "time_s": 16.416666666666668,
+   "frame": 395,
+   "observed_track_id": 4,
+   "xyxy": [
+    1031.1,
+    450.0,
+    1067.0,
+    507.5
+   ],
+   "engine_state_v20": "post_walk_pending",
+   "user_label": "queue"
+  },
+  {
+   "number": 8,
+   "camera": "kakao",
+   "source_sha256": "4b0835f7e8eefffb43548974b9e641b0c378757dd83f5a1b60fdbfa214049872",
+   "time_s": 16.416666666666668,
+   "frame": 395,
+   "observed_track_id": 20,
+   "xyxy": [
+    656.0,
+    244.0,
+    680.2,
+    311.6
+   ],
+   "engine_state_v20": "post_walk_pending",
+   "user_label": "queue"
+  },
+  {
+   "number": 9,
+   "camera": "kakao",
+   "source_sha256": "4b0835f7e8eefffb43548974b9e641b0c378757dd83f5a1b60fdbfa214049872",
+   "time_s": 16.416666666666668,
+   "frame": 395,
+   "observed_track_id": 31,
+   "xyxy": [
+    903.0,
+    383.9,
+    935.1,
+    443.3
+   ],
+   "engine_state_v20": "post_walk_pending",
+   "user_label": "queue"
+  },
+  {
+   "number": 10,
+   "camera": "kakao",
+   "source_sha256": "4b0835f7e8eefffb43548974b9e641b0c378757dd83f5a1b60fdbfa214049872",
+   "time_s": 16.416666666666668,
+   "frame": 395,
+   "observed_track_id": 53,
+   "xyxy": [
+    928.6,
+    384.3,
+    964.9,
+    468.8
+   ],
+   "engine_state_v20": "post_walk_pending",
+   "user_label": "queue"
+  },
+  {
+   "number": 11,
+   "camera": "ire",
+   "source_sha256": "a449e038d325d861d16e03227755fe4916cb02d721ac6e1af077d8afbd2d820d",
+   "time_s": 4.2,
+   "frame": 127,
+   "observed_track_id": 9,
+   "xyxy": [
+    662.7,
+    490.0,
+    710.6,
+    610.3
+   ],
+   "engine_state_v20": "post_walk_pending",
+   "user_label": "queue"
+  },
+  {
+   "number": 12,
+   "camera": "ire",
+   "source_sha256": "a449e038d325d861d16e03227755fe4916cb02d721ac6e1af077d8afbd2d820d",
+   "time_s": 4.2,
+   "frame": 127,
+   "observed_track_id": 11,
+   "xyxy": [
+    443.2,
+    689.7,
+    489.7,
+    756.2
+   ],
+   "engine_state_v20": "post_walk_pending",
+   "user_label": "queue"
+  },
+  {
+   "number": 13,
+   "camera": "ire",
+   "source_sha256": "a449e038d325d861d16e03227755fe4916cb02d721ac6e1af077d8afbd2d820d",
+   "time_s": 4.2,
+   "frame": 127,
+   "observed_track_id": 18,
+   "xyxy": [
+    421.3,
+    766.6,
+    464.2,
+    860.2
+   ],
+   "engine_state_v20": "post_walk_pending",
+   "user_label": "queue"
+  },
+  {
+   "number": 14,
+   "camera": "ire",
+   "source_sha256": "a449e038d325d861d16e03227755fe4916cb02d721ac6e1af077d8afbd2d820d",
+   "time_s": 4.2,
+   "frame": 127,
+   "observed_track_id": 22,
+   "xyxy": [
+    536.4,
+    660.7,
+    579.4,
+    765.1
+   ],
+   "engine_state_v20": "post_walk_pending",
+   "user_label": "queue"
+  },
+  {
+   "number": 15,
+   "camera": "ire",
+   "source_sha256": "a449e038d325d861d16e03227755fe4916cb02d721ac6e1af077d8afbd2d820d",
+   "time_s": 21.066666666666666,
+   "frame": 633,
+   "observed_track_id": 720,
+   "xyxy": [
+    533.2,
+    656.1,
+    573.6,
+    740.2
+   ],
+   "engine_state_v20": "post_walk_pending",
+   "user_label": "queue"
+  },
+  {
+   "number": 16,
+   "camera": "ire",
+   "source_sha256": "a449e038d325d861d16e03227755fe4916cb02d721ac6e1af077d8afbd2d820d",
+   "time_s": 21.066666666666666,
+   "frame": 633,
+   "observed_track_id": 862,
+   "xyxy": [
+    444.8,
+    733.7,
+    485.9,
+    809.3
+   ],
+   "engine_state_v20": "post_walk_pending",
+   "user_label": "queue"
+  },
+  {
+   "number": 17,
+   "camera": "ire",
+   "source_sha256": "a449e038d325d861d16e03227755fe4916cb02d721ac6e1af077d8afbd2d820d",
+   "time_s": 21.066666666666666,
+   "frame": 633,
+   "observed_track_id": 948,
+   "xyxy": [
+    367.9,
+    771.9,
+    413.1,
+    832.5
+   ],
+   "engine_state_v20": "post_walk_pending",
+   "user_label": "queue"
+  }
+ ],
+ "evaluation_v20": {
+  "engine": "pushed 2026.12.07.20 rules, recorded 1280 observations",
+  "answered": 17,
+  "user_queue": 16,
+  "user_not_queue": 1,
+  "result": "All 16 user-confirmed waiters were held as post_walk_pending (not counted) at the reviewed frame; the 1 non-waiter was also not counted. The current rule is safe against this passer but misses confirmed waiters for at least 3 s after any apparent motion.",
+  "cause_observed": "Short (0.2-1 s) path-speed spikes from box jitter or height change mark standing waiters as walked, forcing the 3 s post-walk recheck.",
+  "rejected_trials": [
+   {
+    "rule": "Treat moderate path speed as walking only with >=0.25 body-height net foot travel",
+    "labelled_waiters_counted": "1 of 5 answered at the time (2), 3 left recheck",
+    "non_waiter": "still excluded",
+    "count_change_sum_kakao1280": [
+     129,
+     171
+    ],
+    "decision": "not adopted: frame-to-frame count fluctuation rose 35-45%"
+   },
+   {
+    "rule": "Keep per-frame motion test, but set the post-walk flag only for real travel",
+    "labelled_waiters_counted": "1 of 12 (8)",
+    "defined_count_frames": {
+     "kakao1280": [
+      51,
+      56
+     ],
+     "kakao1536": [
+      20,
+      41
+     ],
+     "ire1280": [
+      15,
+      42
+     ],
+     "ire1536": [
+      38,
+      53
+     ]
+    },
+    "decision": "not adopted: more frames show a definite count while most confirmed waiters are still missing, and fluctuation rose"
+   }
+  ],
+  "next": "Waiters are also lost through connection and new-ID paths, not only the walk flag; tune with these labels plus more frames rather than one threshold.",
+  "note": "Rejected-trial figures were measured with the first 13 answers."
+ }
+}

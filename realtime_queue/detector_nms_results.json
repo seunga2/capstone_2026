@@ -1,0 +1,107 @@
+{
+  "scope": "Seen-camera sparse reference association and synchronized prediction timing only",
+  "full_accuracy": null,
+  "live_pipeline_validated": false,
+  "device": "cuda:0",
+  "candidates": [
+    {
+      "model": "yolo11n",
+      "sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+      "fp16": false,
+      "iou": 0.85,
+      "imgsz": 1280,
+      "cameras": [
+        {
+          "camera": "kakao",
+          "final_raw_boxes": 90,
+          "reviewed_points": 12,
+          "associated_reference_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "prediction_ms_median": 13.586099994427059,
+          "prediction_ms_max": 17.08879999932833
+        },
+        {
+          "camera": "ire",
+          "final_raw_boxes": 86,
+          "reviewed_points": 10,
+          "associated_reference_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "prediction_ms_median": 17.469600003096275,
+          "prediction_ms_max": 33.57330000289949
+        }
+      ],
+      "actual_fp16": false
+    },
+    {
+      "model": "yolo11s",
+      "sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5",
+      "fp16": false,
+      "iou": 0.85,
+      "imgsz": 1280,
+      "cameras": [
+        {
+          "camera": "kakao",
+          "final_raw_boxes": 102,
+          "reviewed_points": 12,
+          "associated_reference_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "prediction_ms_median": 17.065499996533617,
+          "prediction_ms_max": 19.033500000659842
+        },
+        {
+          "camera": "ire",
+          "final_raw_boxes": 80,
+          "reviewed_points": 10,
+          "associated_reference_indices": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "prediction_ms_median": 20.298200004617684,
+          "prediction_ms_max": 25.536199995258357
+        }
+      ],
+      "actual_fp16": false
+    }
+  ]
+}

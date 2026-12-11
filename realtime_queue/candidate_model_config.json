@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "restroom_id": "environment_c",
+  "video": "",
+  "configured": false,
+  "reference_size": [
+    1280,
+    720
+  ],
+  "camera_note": "구도 변경 시 다시 설정하세요.",
+  "boundary": [],
+  "entry_direction": [],
+  "outside_zone": [],
+  "inside_zone": [],
+  "waiting_zone": [],
+  "transit_zone": [],
+  "excluded_zones": [],
+  "model": "models/yolo11n.pt",
+  "device": "auto",
+  "imgsz": 1280,
+  "source_model_profiles": {
+    "a449e038d325d861d16e03227755fe4916cb02d721ac6e1af077d8afbd2d820d": {
+      "imgsz": 1536,
+      "observation_box_source": "matched_detection",
+      "evidence": "tracking_accuracy_comparison.json; 75 provisional targets across 3 intervals; same camera only"
+    }
+  },
+  "confidence": 0.1,
+  "iou": 0.7,
+  "tracker": {
+    "tracker_type": "bytetrack",
+    "track_high_thresh": 0.25,
+    "track_low_thresh": 0.1,
+    "new_track_thresh": 0.25,
+    "track_buffer": 30,
+    "match_thresh": 0.8,
+    "fuse_score": true
+  },
+  "rules": {
+    "side_confirm_s": 0.2,
+    "boundary_margin": 0.005,
+    "max_observation_gap_s": 0.25,
+    "waiting_confirm_s": 3.0,
+    "occlusion_grace_s": 1.5,
+    "zone_exit_s": 0.8,
+    "motion_window_s": 1.0,
+    "motion_min_span_s": 0.3,
+    "slow_speed_body_heights_s": 0.35,
+    "duplicate_radius_body_heights": 0.7,
+    "forget_track_s": 60.0,
+    "queue_link_body_heights": 1.75,
+    "queue_member_memory_s": 10.0,
+    "queue_member_rejoin_dwell_s": 1.0,
+    "queue_border_confirm_s": 1.5,
+    "entry_exit_counting_enabled": false,
+    "exit_counting_enabled": false,
+    "entry_exit_method": "doorway"
+  },
+  "initial_inside": null,
+  "output_dir": "outputs",
+  "cache_dir": "cache",
+  "discontinuity_frames": [
+    261,
+    565,
+    619
+  ],
+  "record_interval_s": 1
+}

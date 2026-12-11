@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "status": "calibration_draft",
+  "configured": false,
+  "coordinate_space": "source_pixels",
+  "video_sha256": "a449e038d325d861d16e03227755fe4916cb02d721ac6e1af077d8afbd2d820d",
+  "source_name": "ire.mp4",
+  "reference_size": [
+    1766,
+    1080
+  ],
+  "lines": {
+    "5": [
+      [
+        476.74497477213544,
+        745.1176350911459
+      ],
+      [
+        542.7449747721354,
+        769.1176350911459
+      ]
+    ],
+    "10": [
+      [
+        598.4899495442709,
+        602.2352701822917
+      ],
+      [
+        664.4899495442709,
+        626.2352701822917
+      ]
+    ],
+    "15": [
+      [
+        720.2349243164062,
+        459.3529052734375
+      ],
+      [
+        786.2349243164062,
+        483.3529052734375
+      ]
+    ],
+    "boundary": [
+      [
+        210,
+        847
+      ],
+      [
+        148,
+        905
+      ]
+    ],
+    "entry_direction": [
+      [
+        314,
+        926
+      ],
+      [
+        152,
+        847
+      ]
+    ],
+    "queue_start": [
+      [
+        355,
+        888
+      ],
+      [
+        421,
+        912
+      ]
+    ]
+  },
+  "distance_setting": {
+    "mode": "user_defined",
+    "reference": "queue_start",
+    "origin_m": 0,
+    "units": "m",
+    "values": {
+      "5": 5,
+      "10": 10,
+      "15": 15
+    },
+    "interpolation": "none",
+    "auto_generated_lines": [
+      "5",
+      "10",
+      "15"
+    ],
+    "auto_geometry_version": 2,
+    "scale_basis": "image_extent_arbitrary"
+  },
+  "missing_lines": [],
+  "include_internal_wait": false,
+  "initial_inside": null,
+  "available_stalls": null,
+  "average_stall_use_s": null,
+  "csv_export": {
+    "enabled": false
+  }
+}

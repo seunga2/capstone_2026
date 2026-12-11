@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.venv/
+cache/
+models/*
+!models/yolo11n.pt
+!models/queue_membership.experimental.json
+!models/queue_membership.robust.experimental.json
+!models/yolo11s.pt
+datasets/
+analysis_jobs/
+outputs/
+headless_*/
+source_registry.local.json
+uploads/
+*.log
+
+# Large local demonstration source, supplied separately.
+samples/video1.mov

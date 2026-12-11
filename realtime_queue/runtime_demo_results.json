@@ -1,0 +1,98 @@
+{
+  "scope": "Lifecycle and continuity, not model accuracy",
+  "job_id": "6278f7a8e1a348348e06a9de16a43e55",
+  "status": "completed",
+  "model_pid_unchanged": true,
+  "source_time_monotonic": true,
+  "calibration_revisions": [
+    0,
+    1,
+    2
+  ],
+  "loop_resets": 2,
+  "minute_csv_written_while_running": true,
+  "csv_columns": [
+    "촬영시작시각",
+    "촬영종료시각",
+    "화장실ID",
+    "화장실_영상ID",
+    "구간_입장인원",
+    "구간_퇴장인원",
+    "내부잔류인원_추정",
+    "현재대기인원_추정",
+    "측정상태",
+    "마지막대기자_거리구간"
+  ],
+  "applied_lines_fixed": true,
+  "summary": {
+    "scope": "Paced local file",
+    "frames_produced": 1560,
+    "frames_processed": 1560,
+    "frames_replaced": 0,
+    "preparation_s": 2.325475700003153,
+    "elapsed_s": 64.9984973,
+    "overall_paced_fps": 24.00055485590434,
+    "adapter_compute_fps": 48.08403921259543,
+    "inference_only_fps": 81.58284654078514,
+    "max_lag_ms": 63.425633,
+    "reset_frames": [
+      261,
+      565,
+      619,
+      749,
+      1009,
+      1313,
+      1367,
+      1497
+    ],
+    "device": "cuda:0",
+    "cuda_tensor_check": 3680.0,
+    "actual_backend": {
+      "parameter_device": "cuda:0",
+      "parameter_dtype": "torch.float32",
+      "result_device": "cuda:0",
+      "backend_device": "cuda:0",
+      "fp16": false,
+      "cuda_allocated_bytes": 55009280,
+      "scope": "actual inference backend after first prediction, not source checkpoint object"
+    },
+    "manual_camera_configured": true,
+    "source_key": "4b0835f7e8eefffb43548974b9e641b0c378757dd83f5a1b60fdbfa214049872",
+    "source_sha256": "4b0835f7e8eefffb43548974b9e641b0c378757dd83f5a1b60fdbfa214049872",
+    "model_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+    "detector_id": "yolo11n",
+    "nms_iou": 0.7,
+    "stop_requested": false,
+    "max_source_seconds": 65.0,
+    "imgsz": 1280,
+    "observation_box_source": "kalman",
+    "applied_model_profile_source": null,
+    "csv_export": {
+      "interval_seconds": 60,
+      "file_window_seconds": 3600,
+      "columns": [
+        "촬영시작시각",
+        "촬영종료시각",
+        "화장실ID",
+        "화장실_영상ID",
+        "구간_입장인원",
+        "구간_퇴장인원",
+        "내부잔류인원_추정",
+        "현재대기인원_추정",
+        "측정상태",
+        "마지막대기자_거리구간"
+      ],
+      "rows_written": 2,
+      "files": [
+        "C:\\Users\\doung\\Documents\\ChatGPT\\캡스톤\\realtime_queue\\analysis_jobs\\6278f7a8e1a348348e06a9de16a43e55\\model\\csv\\TOILET_A_SIM_RUNTIME_DEMO_20260915_125800_hour_0001.csv"
+      ],
+      "time_basis": "source timeline; capture_start in KST; each file holds 60 minute intervals",
+      "partial_final_interval": "written with 부분구간 status; no invented full minute"
+    },
+    "model_policy": "shared",
+    "model_signature": "83a3bb550fd16638acbe4e258a13c6663a59d4c2ac4f535c5749446bd7a3bfb7",
+    "calibration_revision": 2,
+    "demonstration_mode": "prerecorded_realtime",
+    "calibration_error": null
+  }
+}

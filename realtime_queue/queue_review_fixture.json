@@ -1,0 +1,11 @@
+{
+  "scope": "Partial visual review of clearly visible queue members and opposite-side pedestrians; not complete queue ground truth or general accuracy",
+  "source_sha256": "a449e038d325d861d16e03227755fe4916cb02d721ac6e1af077d8afbd2d820d",
+  "source_time_s": 29.966666666666665,
+  "reference_size": [1766, 1080],
+  "match_radius_body_heights": 0.25,
+  "queue_footpoints": [[688,636],[723,590],[555,738],[646,698],[602,723],[542,781],[700,596],[392,900],[464,807],[768,533]],
+  "outside_footpoints": [[1338,622],[1291,793],[1227,976],[1399,395],[1349,722],[1143,1044],[1304,1052],[1174,1050]],
+  "duplicate_footpoint": [768,533],
+  "notes": "Labels were visually reviewed from the source frame before admission changes; uncertain people are intentionally unlabelled. Coordinates exist only in this review fixture, never in model rules. Two nearly identical track boxes at the duplicate footpoint represent one reviewed person."
+}
