@@ -1,0 +1,52 @@
+{
+  "package_version": "2026.12.07.21",
+  "assets": [
+    {
+      "path": "models/yolo11n.pt",
+      "bytes": 5613764,
+      "sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1"
+    },
+    {
+      "path": "test_fixtures/kakao_31s.mp4",
+      "bytes": 7160896,
+      "sha256": "4b0835f7e8eefffb43548974b9e641b0c378757dd83f5a1b60fdbfa214049872"
+    },
+    {
+      "path": "samples/video2.mp4",
+      "bytes": 84343591,
+      "sha256": "a449e038d325d861d16e03227755fe4916cb02d721ac6e1af077d8afbd2d820d"
+    },
+    {
+      "path": "test_fixtures/kakao_31s.camera.json",
+      "bytes": 1772,
+      "sha256": "c891ba4025bc02c1a1f3a64f6f52d2037b3ffedffefb72fff7192ddb609552cb"
+    },
+    {
+      "path": "samples/video2.camera.json",
+      "bytes": 1763,
+      "sha256": "0265aee7c163859ccd4e9e96c3b21b6ff5813e3cf92147df260326f69b12cf73"
+    },
+    {
+      "path": "models/queue_membership.experimental.json",
+      "bytes": 121408,
+      "sha256": "9b285da9ef219f364fb66e8aa456853c590b483d8a9c36066093f4cb6b9023bd"
+    },
+    {
+      "path": "models/yolo11s.pt",
+      "bytes": 19313732,
+      "sha256": "85a76fe86dd8afe384648546b56a7a78580c7cb7b404fc595f97969322d502d5"
+    },
+    {
+      "path": "models/queue_membership.robust.experimental.json",
+      "sha256": "92b1f4ca3f15ee33c1332e3492fe5a496058e7308bb19c9c4bcd12c39734801e",
+      "bytes": 120037
+    }
+  ],
+  "samples": [
+    {
+      "video": "samples/video2.mp4",
+      "camera": "samples/video2.camera.json",
+      "sha256": "a449e038d325d861d16e03227755fe4916cb02d721ac6e1af077d8afbd2d820d"
+    }
+  ]
+}

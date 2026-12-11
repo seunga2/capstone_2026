@@ -1,0 +1,6 @@
+models/*.pt binary
+samples/*.mp4 binary
+samples/*.camera.json -text
+START_WINDOWS.cmd text eol=crlf
+models/*.json -text
+START_MAC.command text eol=lf

@@ -1,0 +1,163 @@
+{
+  "scope": "Seen-camera development replay of fixed observations; partial assistant visual labels only",
+  "fresh_detector_inference": true,
+  "held_out": false,
+  "full_queue_accuracy": null,
+  "actual_wait_accuracy": null,
+  "current_engine_sha256": "2f3b834b2861b59184ad9147d1759ab8252531031709971ad72ab84c546fe863",
+  "association_limit": "One-to-one box/head or foot proximity is an audit proxy, not verified identity",
+  "cameras": [
+    {
+      "camera": "kakao",
+      "frames_replayed": 720,
+      "source_sha256": "4b0835f7e8eefffb43548974b9e641b0c378757dd83f5a1b60fdbfa214049872",
+      "observations_sha256": "ab5d66140223a2db1588cc8243d3d09e585019c816ffaa658af0757f62465d18",
+      "actual_detector_imgsz": 1280,
+      "final_time_s": 29.958333333333332,
+      "before_visible_candidates": 11,
+      "after_visible_candidates": 12,
+      "reviewed_reference_points": 12,
+      "before_associated_reference_indices": [
+        2,
+        3,
+        5,
+        6,
+        9,
+        10
+      ],
+      "after_associated_reference_indices": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        9,
+        10
+      ],
+      "added_candidate_ids": [
+        129
+      ],
+      "removed_candidate_ids": [],
+      "changed_queue_frames": 454,
+      "crossing_history_unchanged": true,
+      "id_change_recheck_frames": 105,
+      "final_entries": 5,
+      "final_exits": 1,
+      "before_queue_status": "collecting_evidence",
+      "after_queue_status": "collecting_evidence",
+      "full_queue_total_known": false,
+      "fresh_inference_review": {
+        "source_sha256": "4b0835f7e8eefffb43548974b9e641b0c378757dd83f5a1b60fdbfa214049872",
+        "model_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+        "model_signature": "25ee2b8a8e204c9a33ebe89ba042139837ec344297d4f996e2273320a54412dc",
+        "frames_processed": 720,
+        "frames_replaced": 0,
+        "device": "cuda:0",
+        "actual_backend": {
+          "parameter_device": "cuda:0",
+          "parameter_dtype": "torch.float32",
+          "result_device": "cuda:0",
+          "backend_device": "cuda:0",
+          "fp16": false,
+          "cuda_allocated_bytes": 55009280,
+          "scope": "actual inference backend after first prediction, not source checkpoint object"
+        },
+        "max_lag_ms": 65.495367,
+        "visible_candidates": 12,
+        "associated_reference_indices": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          9,
+          10
+        ],
+        "id_change_recheck_frames": 228,
+        "scope": "Fresh inference on the same two development cameras; full queue truth and held-out accuracy remain unknown"
+      }
+    },
+    {
+      "camera": "ire",
+      "frames_replayed": 900,
+      "source_sha256": "a449e038d325d861d16e03227755fe4916cb02d721ac6e1af077d8afbd2d820d",
+      "observations_sha256": "50874b67b01e6cf769ad12c17db2522c84ef68aa73b25a6389322beaa3685e4e",
+      "actual_detector_imgsz": 1280,
+      "final_time_s": 29.966666666666665,
+      "before_visible_candidates": 12,
+      "after_visible_candidates": 11,
+      "reviewed_reference_points": 10,
+      "before_associated_reference_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "after_associated_reference_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "added_candidate_ids": [],
+      "removed_candidate_ids": [
+        1531
+      ],
+      "changed_queue_frames": 781,
+      "crossing_history_unchanged": true,
+      "id_change_recheck_frames": 224,
+      "final_entries": 1,
+      "final_exits": 0,
+      "before_queue_status": "collecting_evidence",
+      "after_queue_status": "collecting_evidence",
+      "full_queue_total_known": false,
+      "fresh_inference_review": {
+        "source_sha256": "a449e038d325d861d16e03227755fe4916cb02d721ac6e1af077d8afbd2d820d",
+        "model_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+        "model_signature": "25ee2b8a8e204c9a33ebe89ba042139837ec344297d4f996e2273320a54412dc",
+        "frames_processed": 900,
+        "frames_replaced": 0,
+        "device": "cuda:0",
+        "actual_backend": {
+          "parameter_device": "cuda:0",
+          "parameter_dtype": "torch.float32",
+          "result_device": "cuda:0",
+          "backend_device": "cuda:0",
+          "fp16": false,
+          "cuda_allocated_bytes": 59968000,
+          "scope": "actual inference backend after first prediction, not source checkpoint object"
+        },
+        "max_lag_ms": 55.732,
+        "visible_candidates": 11,
+        "associated_reference_indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "id_change_recheck_frames": 343,
+        "scope": "Fresh inference on the same two development cameras; full queue truth and held-out accuracy remain unknown"
+      }
+    }
+  ],
+  "decision": "No regression in existing partial-reference associations or observed crossing history; retain the shared motion and ID-recheck updates provisionally",
+  "unresolved": "Changed candidates without independently reviewed labels remain uncertain; unchanged partial associations do not establish general accuracy or rule out new false positives."
+}

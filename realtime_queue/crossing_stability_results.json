@@ -1,0 +1,846 @@
+{
+  "scope": "Development review on already used cameras; not full entry/exit accuracy",
+  "policy": "Immediate finite-line crossing from an established origin; body-scale rearm; conservative same-ID short gaps only",
+  "before": {
+    "kakao": {
+      "frames": 720,
+      "snapshot": {
+        "source_time_s": 29.958333333333332,
+        "entries": 9,
+        "exits": 6,
+        "inside_estimate": null,
+        "counts_complete": false,
+        "queue_people": null,
+        "waiting_total": null,
+        "expected_wait_s": null,
+        "queue_people_estimate": null,
+        "internal_waiting_estimate": null,
+        "total_queue_estimate": null,
+        "available_stalls_estimate": null,
+        "expected_wait_label": "15분 이상",
+        "wait_mode": "distance",
+        "observed_corridor_people": 6,
+        "measurement_status": "line_crossing; heuristic_queue; wait_distance_bands"
+      },
+      "events": [
+        {
+          "type": "exit",
+          "track_id": 339,
+          "time_s": 18.375,
+          "frame": 442,
+          "mode": "finite_line_crossing"
+        },
+        {
+          "type": "entry",
+          "track_id": 339,
+          "time_s": 19.625,
+          "frame": 472,
+          "mode": "finite_line_crossing"
+        },
+        {
+          "type": "entry",
+          "track_id": 669,
+          "time_s": 20.166666666666668,
+          "frame": 485,
+          "mode": "finite_line_crossing"
+        },
+        {
+          "type": "entry",
+          "track_id": 675,
+          "time_s": 21.458333333333332,
+          "frame": 516,
+          "mode": "finite_line_crossing"
+        },
+        {
+          "type": "entry",
+          "track_id": 545,
+          "time_s": 21.625,
+          "frame": 520,
+          "mode": "finite_line_crossing"
+        },
+        {
+          "type": "entry",
+          "track_id": 609,
+          "time_s": 21.75,
+          "frame": 523,
+          "mode": "finite_line_crossing"
+        },
+        {
+          "type": "exit",
+          "track_id": 545,
+          "time_s": 21.833333333333332,
+          "frame": 525,
+          "mode": "finite_line_crossing"
+        },
+        {
+          "type": "entry",
+          "track_id": 545,
+          "time_s": 22.625,
+          "frame": 544,
+          "mode": "finite_line_crossing"
+        },
+        {
+          "type": "exit",
+          "track_id": 545,
+          "time_s": 22.75,
+          "frame": 547,
+          "mode": "finite_line_crossing"
+        },
+        {
+          "type": "exit",
+          "track_id": 115,
+          "time_s": 24.625,
+          "frame": 592,
+          "mode": "finite_line_crossing"
+        },
+        {
+          "type": "entry",
+          "track_id": 115,
+          "time_s": 24.666666666666668,
+          "frame": 593,
+          "mode": "finite_line_crossing"
+        },
+        {
+          "type": "exit",
+          "track_id": 115,
+          "time_s": 25.0,
+          "frame": 601,
+          "mode": "finite_line_crossing"
+        },
+        {
+          "type": "entry",
+          "track_id": 115,
+          "time_s": 25.083333333333332,
+          "frame": 603,
+          "mode": "finite_line_crossing"
+        },
+        {
+          "type": "exit",
+          "track_id": 115,
+          "time_s": 25.125,
+          "frame": 604,
+          "mode": "finite_line_crossing"
+        },
+        {
+          "type": "entry",
+          "track_id": 115,
+          "time_s": 25.416666666666668,
+          "frame": 611,
+          "mode": "finite_line_crossing"
+        }
+      ]
+    },
+    "ire": {
+      "frames": 899,
+      "snapshot": {
+        "source_time_s": 29.966666666666665,
+        "entries": 1,
+        "exits": 0,
+        "inside_estimate": null,
+        "counts_complete": false,
+        "queue_people": null,
+        "waiting_total": null,
+        "expected_wait_s": null,
+        "queue_people_estimate": null,
+        "internal_waiting_estimate": null,
+        "total_queue_estimate": null,
+        "available_stalls_estimate": null,
+        "expected_wait_label": "15분 이상",
+        "wait_mode": "distance",
+        "observed_corridor_people": 5,
+        "measurement_status": "line_crossing; heuristic_queue; wait_distance_bands"
+      },
+      "events": [
+        {
+          "type": "entry",
+          "track_id": 80,
+          "time_s": 10.866666666666667,
+          "frame": 327,
+          "mode": "finite_line_crossing"
+        }
+      ]
+    }
+  },
+  "same_observation_after": {
+    "kakao": {
+      "snapshot": {
+        "source_time_s": 29.958333333333332,
+        "entries": 5,
+        "exits": 1,
+        "inside_estimate": null,
+        "counts_complete": false,
+        "queue_people": null,
+        "waiting_total": null,
+        "expected_wait_s": null,
+        "queue_people_estimate": null,
+        "internal_waiting_estimate": null,
+        "total_queue_estimate": null,
+        "available_stalls_estimate": null,
+        "expected_wait_label": "15분 이상",
+        "wait_mode": "distance",
+        "observed_corridor_people": 6,
+        "measurement_status": "line_crossing; heuristic_queue; wait_distance_bands"
+      },
+      "crossing_diagnostics": {
+        "candidate_crossings": 15,
+        "confirmed": 6,
+        "unconfirmed_origin": 6,
+        "unconfirmed_destination": 0,
+        "returned_to_origin": 0,
+        "interrupted_by_source_reset": 0,
+        "suppressed_boundary_jitter": 9,
+        "short_gap_crossings": 0,
+        "pending": 0,
+        "footpoint_policy": "bounding_box_bottom_center",
+        "count_policy": "immediate_crossing_with_origin_clearance_and_spatial_rearm",
+        "side_confirm_s": 0.0,
+        "rearm_body_heights": 0.12,
+        "short_gap_limit_s": 0.75,
+        "boundary_margin_normalized": 0.0,
+        "recent": [
+          {
+            "track_id": 339,
+            "crossed_at_s": 18.375,
+            "resolved_at_s": 18.375,
+            "outcome": "confirmed",
+            "from_point": [
+              0.9068480491638183,
+              0.6431824578179254
+            ],
+            "to_point": [
+              0.9075442314147949,
+              0.654999754163954
+            ]
+          },
+          {
+            "track_id": 669,
+            "crossed_at_s": 20.166666666666668,
+            "resolved_at_s": 20.166666666666668,
+            "outcome": "confirmed",
+            "from_point": [
+              0.9098070621490478,
+              0.6726987202962239
+            ],
+            "to_point": [
+              0.9084480285644532,
+              0.6363148583306206
+            ]
+          },
+          {
+            "track_id": 675,
+            "crossed_at_s": 21.458333333333332,
+            "resolved_at_s": 21.458333333333332,
+            "outcome": "confirmed",
+            "from_point": [
+              0.9131494045257569,
+              0.6556336296929254
+            ],
+            "to_point": [
+              0.9133168697357178,
+              0.6544042375352648
+            ]
+          },
+          {
+            "track_id": 545,
+            "crossed_at_s": 21.625,
+            "resolved_at_s": 21.625,
+            "outcome": "confirmed",
+            "from_point": [
+              0.90849609375,
+              0.6552576700846354
+            ],
+            "to_point": [
+              0.9094244480133057,
+              0.650742424858941
+            ]
+          },
+          {
+            "track_id": 609,
+            "crossed_at_s": 21.75,
+            "resolved_at_s": 21.75,
+            "outcome": "confirmed",
+            "from_point": [
+              0.8931070804595947,
+              0.6341830783420139
+            ],
+            "to_point": [
+              0.8938645362854004,
+              0.6313150193956163
+            ]
+          },
+          {
+            "track_id": 545,
+            "crossed_at_s": 22.625,
+            "resolved_at_s": 22.625,
+            "outcome": "confirmed",
+            "from_point": [
+              0.9101681709289551,
+              0.6583020528157552
+            ],
+            "to_point": [
+              0.9116921424865723,
+              0.6494545406765408
+            ]
+          }
+        ]
+      },
+      "events": [
+        {
+          "type": "exit",
+          "track_id": 339,
+          "time_s": 18.375,
+          "frame": 442,
+          "mode": "finite_line_crossing",
+          "continuity": "direct_observation"
+        },
+        {
+          "type": "entry",
+          "track_id": 669,
+          "time_s": 20.166666666666668,
+          "frame": 485,
+          "mode": "finite_line_crossing",
+          "continuity": "direct_observation"
+        },
+        {
+          "type": "entry",
+          "track_id": 675,
+          "time_s": 21.458333333333332,
+          "frame": 516,
+          "mode": "finite_line_crossing",
+          "continuity": "direct_observation"
+        },
+        {
+          "type": "entry",
+          "track_id": 545,
+          "time_s": 21.625,
+          "frame": 520,
+          "mode": "finite_line_crossing",
+          "continuity": "direct_observation"
+        },
+        {
+          "type": "entry",
+          "track_id": 609,
+          "time_s": 21.75,
+          "frame": 523,
+          "mode": "finite_line_crossing",
+          "continuity": "direct_observation"
+        },
+        {
+          "type": "entry",
+          "track_id": 545,
+          "time_s": 22.625,
+          "frame": 544,
+          "mode": "finite_line_crossing",
+          "continuity": "direct_observation"
+        }
+      ]
+    },
+    "ire": {
+      "snapshot": {
+        "source_time_s": 29.966666666666665,
+        "entries": 1,
+        "exits": 0,
+        "inside_estimate": null,
+        "counts_complete": false,
+        "queue_people": null,
+        "waiting_total": null,
+        "expected_wait_s": null,
+        "queue_people_estimate": null,
+        "internal_waiting_estimate": null,
+        "total_queue_estimate": null,
+        "available_stalls_estimate": null,
+        "expected_wait_label": "15분 이상",
+        "wait_mode": "distance",
+        "observed_corridor_people": 5,
+        "measurement_status": "line_crossing; heuristic_queue; wait_distance_bands"
+      },
+      "crossing_diagnostics": {
+        "candidate_crossings": 1,
+        "confirmed": 1,
+        "unconfirmed_origin": 0,
+        "unconfirmed_destination": 0,
+        "returned_to_origin": 0,
+        "interrupted_by_source_reset": 0,
+        "suppressed_boundary_jitter": 0,
+        "short_gap_crossings": 0,
+        "pending": 0,
+        "footpoint_policy": "bounding_box_bottom_center",
+        "count_policy": "immediate_crossing_with_origin_clearance_and_spatial_rearm",
+        "side_confirm_s": 0.0,
+        "rearm_body_heights": 0.12,
+        "short_gap_limit_s": 0.75,
+        "boundary_margin_normalized": 0.0,
+        "recent": [
+          {
+            "track_id": 80,
+            "crossed_at_s": 10.866666666666667,
+            "resolved_at_s": 10.866666666666667,
+            "outcome": "confirmed",
+            "from_point": [
+              0.08530251923125841,
+              0.847287835015191
+            ],
+            "to_point": [
+              0.08504704251834787,
+              0.8336895412868923
+            ]
+          }
+        ]
+      },
+      "events": [
+        {
+          "type": "entry",
+          "track_id": 80,
+          "time_s": 10.866666666666667,
+          "frame": 327,
+          "mode": "finite_line_crossing",
+          "continuity": "direct_observation"
+        }
+      ]
+    }
+  },
+  "fresh_inference": {
+    "kakao": {
+      "snapshot": {
+        "source_time_s": 29.958333333333332,
+        "entries": 5,
+        "exits": 1,
+        "inside_estimate": null,
+        "counts_complete": false,
+        "queue_people": null,
+        "waiting_total": null,
+        "expected_wait_s": null,
+        "queue_people_estimate": null,
+        "internal_waiting_estimate": null,
+        "total_queue_estimate": null,
+        "available_stalls_estimate": null,
+        "expected_wait_label": "15분 이상",
+        "wait_mode": "distance",
+        "observed_corridor_people": 6,
+        "measurement_status": "line_crossing; heuristic_queue; wait_distance_bands"
+      },
+      "crossing_diagnostics": {
+        "candidate_crossings": 15,
+        "confirmed": 6,
+        "unconfirmed_origin": 6,
+        "unconfirmed_destination": 0,
+        "returned_to_origin": 0,
+        "interrupted_by_source_reset": 0,
+        "suppressed_boundary_jitter": 9,
+        "short_gap_crossings": 0,
+        "pending": 0,
+        "footpoint_policy": "bounding_box_bottom_center",
+        "count_policy": "immediate_crossing_with_origin_clearance_and_spatial_rearm",
+        "side_confirm_s": 0.0,
+        "rearm_body_heights": 0.12,
+        "short_gap_limit_s": 0.75,
+        "boundary_margin_normalized": 0.0,
+        "recent": [
+          {
+            "track_id": 339,
+            "crossed_at_s": 18.375,
+            "resolved_at_s": 18.375,
+            "outcome": "confirmed",
+            "from_point": [
+              0.9068480491638183,
+              0.6431824578179254
+            ],
+            "to_point": [
+              0.9075442314147949,
+              0.654999754163954
+            ]
+          },
+          {
+            "track_id": 669,
+            "crossed_at_s": 20.166666666666668,
+            "resolved_at_s": 20.166666666666668,
+            "outcome": "confirmed",
+            "from_point": [
+              0.9098070621490478,
+              0.6726987202962239
+            ],
+            "to_point": [
+              0.9084480285644532,
+              0.6363148583306206
+            ]
+          },
+          {
+            "track_id": 675,
+            "crossed_at_s": 21.458333333333332,
+            "resolved_at_s": 21.458333333333332,
+            "outcome": "confirmed",
+            "from_point": [
+              0.9131494045257569,
+              0.6556336296929254
+            ],
+            "to_point": [
+              0.9133168697357178,
+              0.6544042375352648
+            ]
+          },
+          {
+            "track_id": 545,
+            "crossed_at_s": 21.625,
+            "resolved_at_s": 21.625,
+            "outcome": "confirmed",
+            "from_point": [
+              0.90849609375,
+              0.6552576700846354
+            ],
+            "to_point": [
+              0.9094244480133057,
+              0.650742424858941
+            ]
+          },
+          {
+            "track_id": 609,
+            "crossed_at_s": 21.75,
+            "resolved_at_s": 21.75,
+            "outcome": "confirmed",
+            "from_point": [
+              0.8931070804595947,
+              0.6341830783420139
+            ],
+            "to_point": [
+              0.8938645362854004,
+              0.6313150193956163
+            ]
+          },
+          {
+            "track_id": 545,
+            "crossed_at_s": 22.625,
+            "resolved_at_s": 22.625,
+            "outcome": "confirmed",
+            "from_point": [
+              0.9101681709289551,
+              0.6583020528157552
+            ],
+            "to_point": [
+              0.9116921424865723,
+              0.6494545406765408
+            ]
+          }
+        ]
+      },
+      "events": [
+        {
+          "type": "exit",
+          "track_id": 339,
+          "time_s": 18.375,
+          "frame": 442,
+          "mode": "finite_line_crossing",
+          "continuity": "direct_observation"
+        },
+        {
+          "type": "entry",
+          "track_id": 669,
+          "time_s": 20.166666666666668,
+          "frame": 485,
+          "mode": "finite_line_crossing",
+          "continuity": "direct_observation"
+        },
+        {
+          "type": "entry",
+          "track_id": 675,
+          "time_s": 21.458333333333332,
+          "frame": 516,
+          "mode": "finite_line_crossing",
+          "continuity": "direct_observation"
+        },
+        {
+          "type": "entry",
+          "track_id": 545,
+          "time_s": 21.625,
+          "frame": 520,
+          "mode": "finite_line_crossing",
+          "continuity": "direct_observation"
+        },
+        {
+          "type": "entry",
+          "track_id": 609,
+          "time_s": 21.75,
+          "frame": 523,
+          "mode": "finite_line_crossing",
+          "continuity": "direct_observation"
+        },
+        {
+          "type": "entry",
+          "track_id": 545,
+          "time_s": 22.625,
+          "frame": 544,
+          "mode": "finite_line_crossing",
+          "continuity": "direct_observation"
+        }
+      ],
+      "runtime": {
+        "frames_processed": 720,
+        "frames_replaced": 0,
+        "overall_paced_fps": 24.016567268543636,
+        "device": "cuda:0",
+        "imgsz": 1280,
+        "model_signature": "7e66e3622f998169b4a7afe22b2de5502418fc7cb0f16a4bab8bc258de035e47"
+      }
+    },
+    "ire": {
+      "snapshot": {
+        "source_time_s": 29.966666666666665,
+        "entries": 1,
+        "exits": 0,
+        "inside_estimate": null,
+        "counts_complete": false,
+        "queue_people": null,
+        "waiting_total": null,
+        "expected_wait_s": null,
+        "queue_people_estimate": null,
+        "internal_waiting_estimate": null,
+        "total_queue_estimate": null,
+        "available_stalls_estimate": null,
+        "expected_wait_label": "15분 이상",
+        "wait_mode": "distance",
+        "observed_corridor_people": 5,
+        "measurement_status": "line_crossing; heuristic_queue; wait_distance_bands"
+      },
+      "crossing_diagnostics": {
+        "candidate_crossings": 1,
+        "confirmed": 1,
+        "unconfirmed_origin": 0,
+        "unconfirmed_destination": 0,
+        "returned_to_origin": 0,
+        "interrupted_by_source_reset": 0,
+        "suppressed_boundary_jitter": 0,
+        "short_gap_crossings": 0,
+        "pending": 0,
+        "footpoint_policy": "bounding_box_bottom_center",
+        "count_policy": "immediate_crossing_with_origin_clearance_and_spatial_rearm",
+        "side_confirm_s": 0.0,
+        "rearm_body_heights": 0.12,
+        "short_gap_limit_s": 0.75,
+        "boundary_margin_normalized": 0.0,
+        "recent": [
+          {
+            "track_id": 368,
+            "crossed_at_s": 10.866666666666667,
+            "resolved_at_s": 10.866666666666667,
+            "outcome": "confirmed",
+            "from_point": [
+              0.08529525488986299,
+              0.8470821804470486
+            ],
+            "to_point": [
+              0.08503842812837317,
+              0.8337875366210937
+            ]
+          }
+        ]
+      },
+      "events": [
+        {
+          "type": "entry",
+          "track_id": 368,
+          "time_s": 10.866666666666667,
+          "frame": 327,
+          "mode": "finite_line_crossing",
+          "continuity": "direct_observation"
+        }
+      ],
+      "runtime": {
+        "frames_processed": 900,
+        "frames_replaced": 0,
+        "overall_paced_fps": 30.00769137140104,
+        "device": "cuda:0",
+        "imgsz": 1280,
+        "model_signature": "7e66e3622f998169b4a7afe22b2de5502418fc7cb0f16a4bab8bc258de035e47"
+      }
+    }
+  },
+  "reviewed_event_evaluation": {
+    "status": "evaluated",
+    "evaluated_split": "development",
+    "camera_count": 2,
+    "per_camera": {
+      "street_view_ire": {
+        "event_f1": 1.0,
+        "queue_mae_people": null,
+        "queue_coverage": null,
+        "wait_mae_s": null,
+        "wait_coverage": null
+      },
+      "street_view_kakao": {
+        "event_f1": null,
+        "queue_mae_people": null,
+        "queue_coverage": null,
+        "wait_mae_s": null,
+        "wait_coverage": null
+      }
+    },
+    "sequences": [
+      {
+        "sequence_id": "kakao_visible_minimum",
+        "camera_id": "street_view_kakao",
+        "split": "fit",
+        "entry_exit": null,
+        "queue_people": {
+          "ground_truth_samples": 0,
+          "scored_samples": 0,
+          "coverage": null,
+          "mae": null,
+          "bias": null,
+          "max_absolute_error": null,
+          "scope": "external_waiting",
+          "units": "people"
+        },
+        "visible_queue_minimum_review": {
+          "reviewed_samples": 1,
+          "scored_samples": 1,
+          "minimum_unrepresented_people": 1,
+          "samples": [
+            {
+              "time_s": 29.958333333333332,
+              "reviewed_visible_minimum": 12,
+              "observed_queue_candidates": 11,
+              "minimum_unrepresented_people": 1
+            }
+          ],
+          "scope": "Visible minimum count audit; zero shortfall does not prove total-count accuracy or absence of false positives"
+        },
+        "wait_time": {
+          "ground_truth_samples": 0,
+          "scored_samples": 0,
+          "coverage": null,
+          "mae": null,
+          "bias": null,
+          "max_absolute_error": null,
+          "units": "seconds",
+          "censored_samples": 0,
+          "target": "Remaining time until service START at the prediction timestamp; own service duration excluded"
+        },
+        "synthetic": false
+      },
+      {
+        "sequence_id": "ire_visible_minimum",
+        "camera_id": "street_view_ire",
+        "split": "fit",
+        "entry_exit": null,
+        "queue_people": {
+          "ground_truth_samples": 0,
+          "scored_samples": 0,
+          "coverage": null,
+          "mae": null,
+          "bias": null,
+          "max_absolute_error": null,
+          "scope": "external_waiting",
+          "units": "people"
+        },
+        "visible_queue_minimum_review": {
+          "reviewed_samples": 1,
+          "scored_samples": 1,
+          "minimum_unrepresented_people": 0,
+          "samples": [
+            {
+              "time_s": 29.966666666666665,
+              "reviewed_visible_minimum": 10,
+              "observed_queue_candidates": 12,
+              "minimum_unrepresented_people": 0
+            }
+          ],
+          "scope": "Visible minimum count audit; zero shortfall does not prove total-count accuracy or absence of false positives"
+        },
+        "wait_time": {
+          "ground_truth_samples": 0,
+          "scored_samples": 0,
+          "coverage": null,
+          "mae": null,
+          "bias": null,
+          "max_absolute_error": null,
+          "units": "seconds",
+          "censored_samples": 0,
+          "target": "Remaining time until service START at the prediction timestamp; own service duration excluded"
+        },
+        "synthetic": false
+      },
+      {
+        "sequence_id": "ire_reviewed_passage",
+        "camera_id": "street_view_ire",
+        "split": "fit",
+        "entry_exit": {
+          "true_positive": 1,
+          "duplicate_or_extra_events": 0,
+          "missed_events": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "matched_event_time_mae_s": 0.11666666666666714,
+          "event_output_frames": 165,
+          "prediction_frames": 165,
+          "minute_entry_mae": 0.0,
+          "minute_exit_mae": 0.0,
+          "windows": [
+            {
+              "start_s": 8,
+              "end_s": 13.5,
+              "entry": {
+                "truth": 1,
+                "observed_prediction": 1,
+                "error": 0
+              },
+              "exit": {
+                "truth": 0,
+                "observed_prediction": 0,
+                "error": 0
+              }
+            }
+          ],
+          "status": "scored"
+        },
+        "queue_people": {
+          "ground_truth_samples": 0,
+          "scored_samples": 0,
+          "coverage": null,
+          "mae": null,
+          "bias": null,
+          "max_absolute_error": null,
+          "scope": "external_waiting",
+          "units": "people"
+        },
+        "visible_queue_minimum_review": {
+          "reviewed_samples": 0,
+          "scored_samples": 0,
+          "minimum_unrepresented_people": null,
+          "samples": [],
+          "scope": "Visible minimum count audit; zero shortfall does not prove total-count accuracy or absence of false positives"
+        },
+        "wait_time": {
+          "ground_truth_samples": 0,
+          "scored_samples": 0,
+          "coverage": null,
+          "mae": null,
+          "bias": null,
+          "max_absolute_error": null,
+          "units": "seconds",
+          "censored_samples": 0,
+          "target": "Remaining time until service START at the prediction timestamp; own service duration excluded"
+        },
+        "synthetic": false
+      }
+    ],
+    "evaluation_context": "seen-camera development audit; not held-out accuracy",
+    "common_model_signature": "7e66e3622f998169b4a7afe22b2de5502418fc7cb0f16a4bab8bc258de035e47",
+    "generalization_established": false,
+    "scope": "Operational events, queue counts and service-start wait; no person-box accuracy substituted",
+    "limitations": [
+      "Camera identities and label review are declared provenance, not independently verified by code",
+      "Missing predictions remain missing; MAE must be read with coverage",
+      "This evaluator alone does not establish acceptable real-world accuracy"
+    ],
+    "reviewer": "assistant visual review of unmasked source frames and a boundary motion strip; not independently confirmed by the user",
+    "editing_notes": "The CCTV clock jumps between sampled frames, including Ire between 15s and 20s and Kakao between 10s and 15s. These edited clips do not establish continuous real waiting durations. No actual-wait samples are labelled.",
+    "prediction_mode": "current-rule replay of recorded observations, not fresh detector inference"
+  },
+  "validation": "20 related cases passed across logic, recorded replay, queue, evaluator, web and CSV checks.",
+  "limitations": [
+    "Removed events include unconfirmed origins; fewer events do not prove that all removed events were false.",
+    "A real fast reversal before destination clearance can be missed.",
+    "Other-ID reassociation and ankle-keypoint detection are not implemented.",
+    "Short-gap recovery was validated synthetically; the reviewed real clips do not establish real recovery accuracy."
+  ]
+}

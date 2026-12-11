@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "event_tolerance_s": 0.5,
+  "prediction_max_age_s": 0.25,
+  "camera_splits": {"fit": ["existing_view_a", "existing_view_b"], "validation": [], "test": []},
+  "sequences": [],
+  "instructions": [
+    "Assign previously unseen camera IDs to validation/test. Different times from the same camera stay in one split.",
+    "Populate reviewed entry/exit events, observed queue counts and arrival/service-start timestamps. Person boxes are not substitutes.",
+    "Use one shared model signature recorded in frames.jsonl/summary.json; no source-specific profile on held-out cameras.",
+    "Do not mark entry_exit_complete=true until every real passage in the annotated intervals is labeled. [] then means verified zero events.",
+    "Use service_start_s=null for unfinished/censored waits. Never replace missing observations with zero.",
+    "Copy the example contract into sequences only after replacing all placeholders and reviewing truth."
+  ],
+  "sequence_contract_example": {
+    "sequence_id": "new_camera_clip_001",
+    "camera_id": "new_camera_id",
+    "source_sha256": "REPLACE_WITH_SOURCE_HASH",
+    "split": "test",
+    "labels_reviewed": false,
+    "queue_scope": "external_waiting",
+    "model": {"policy": "shared", "signature": "REPLACE_WITH_RECORDED_MODEL_SIGNATURE", "fit_camera_ids": ["existing_view_a", "existing_view_b"]},
+    "predictions_jsonl": "REPLACE_WITH_RUN/frames.jsonl",
+    "intervals": [{"start_s": 0, "end_s": 60}],
+    "truth": {"entry_exit_complete": false, "entry_exit_events": [], "queue_samples": [], "wait_samples": []},
+    "truth_row_formats": {
+      "entry_exit_event": {"type": "entry", "time_s": null},
+      "queue_sample": {"time_s": null, "people": null},
+      "wait_sample": {"person_id": "review_person_id", "arrival_s": null, "service_start_s": null}
+    }
+  }
+}

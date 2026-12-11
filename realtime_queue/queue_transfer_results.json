@@ -1,0 +1,161 @@
+{
+  "scope": "Offline learned-model CCTV transfer; sparse assistant-reviewed geometric associations only",
+  "model_sha256": "9b285da9ef219f364fb66e8aa456853c590b483d8a9c36066093f4cb6b9023bd",
+  "threshold": 0.6,
+  "model_enabled_in_web": false,
+  "full_queue_accuracy": null,
+  "overall_precision_recall": null,
+  "limitation": "These cameras were used for rule development, but not CAD neural fitting. Association to a box is not verified identity or complete event truth.",
+  "cameras": [
+    {
+      "camera": "kakao",
+      "time_s": 29.958333333333332,
+      "source_sha256": "4b0835f7e8eefffb43548974b9e641b0c378757dd83f5a1b60fdbfa214049872",
+      "visible_detector_tracks": 24,
+      "learned_selected_tracks": 2,
+      "rule_selected_tracks": 12,
+      "reviewed_positive_points": 12,
+      "raw_positive_association_indices": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "learned_positive_association_indices": [
+        10
+      ],
+      "rule_positive_association_indices": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        9,
+        10
+      ],
+      "learned_selected_track_ids": [
+        8,
+        219
+      ],
+      "learned_scores": {
+        "1": 0.0005075662507470689,
+        "2": 1.6970277559589543e-17,
+        "3": 8.953696694881897e-06,
+        "4": 2.5902528619205378e-11,
+        "5": 0.4968532065434151,
+        "6": 4.248354255291589e-18,
+        "7": 4.248354255291589e-18,
+        "8": 0.7121051233459612,
+        "10": 2.2966410199487274e-08,
+        "11": 4.248354255291589e-18,
+        "13": 2.3121378843670604e-08,
+        "16": 0.00025500278593039807,
+        "17": 1.2396556894711985e-10,
+        "20": 8.882256441906542e-06,
+        "21": 0.0014155585533376488,
+        "117": 0.0007783990879170643,
+        "129": 1.507631275219263e-16,
+        "133": 6.632516574913065e-10,
+        "175": 4.248354255291589e-18,
+        "196": 0.5492822709624966,
+        "198": 4.248354255291589e-18,
+        "211": 2.4120112621447003e-08,
+        "219": 0.6332244500735661,
+        "225": 4.248354255291589e-18
+      }
+    },
+    {
+      "camera": "ire",
+      "time_s": 29.966666666666665,
+      "source_sha256": "a449e038d325d861d16e03227755fe4916cb02d721ac6e1af077d8afbd2d820d",
+      "visible_detector_tracks": 33,
+      "learned_selected_tracks": 1,
+      "rule_selected_tracks": 11,
+      "reviewed_positive_points": 10,
+      "raw_positive_association_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "learned_positive_association_indices": [
+        5
+      ],
+      "rule_positive_association_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "learned_selected_track_ids": [
+        1392
+      ],
+      "learned_scores": {
+        "6": 4.248354255291589e-18,
+        "534": 0.0057777443153632126,
+        "720": 5.3061949587747275e-06,
+        "939": 4.248354255291589e-18,
+        "944": 7.111081222389786e-15,
+        "979": 4.327438430448432e-09,
+        "1109": 3.527762576483898e-13,
+        "1140": 2.1952976433912696e-09,
+        "1183": 6.339954940428922e-07,
+        "1224": 2.7728761571117372e-17,
+        "1243": 6.860355085838736e-07,
+        "1264": 4.248354255291589e-18,
+        "1271": 2.1611712831040036e-13,
+        "1392": 0.6696087089595311,
+        "1409": 1.7357921672208206e-17,
+        "1433": 2.5037372876583352e-09,
+        "1435": 0.0019158851527123996,
+        "1446": 5.209613628601372e-14,
+        "1447": 1.0490938598926096e-08,
+        "1455": 3.4668071471322744e-05,
+        "1480": 0.007681609390675848,
+        "1484": 1.35096433463211e-08,
+        "1506": 3.3663823309739834e-10,
+        "1531": 4.549506254989952e-12,
+        "1538": 5.795104606754931e-12,
+        "1545": 2.712655444613012e-15,
+        "1578": 4.159056739017844e-13,
+        "1590": 1.5296251601973377e-05,
+        "1594": 4.248354255291589e-18,
+        "1595": 7.864114962024324e-12,
+        "1611": 0.0017843544217778402,
+        "1626": 2.3750281234221904e-16,
+        "1629": 0.04047738408893604
+      },
+      "reviewed_outside_points": 8,
+      "raw_outside_association_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "learned_outside_association_indices": [],
+      "rule_outside_association_indices": []
+    }
+  ],
+  "adoption_decision": "reject_default_integration_pending_representative_CCTV_supervision"
+}

@@ -1,0 +1,169 @@
+{
+  "scope": "Same two development cameras; sparse reference associations, not complete accuracy",
+  "default_imgsz": 1280,
+  "candidate_imgsz": 1536,
+  "same_official_detector": "yolo11n",
+  "camera_specific_tuning": false,
+  "cameras": [
+    {
+      "camera": "kakao",
+      "1280": {
+        "frames_processed": 720,
+        "frames_replaced": 0,
+        "adapter_compute_fps": 51.27834638490313,
+        "max_lag_ms": 65.495367,
+        "source_sha256": "4b0835f7e8eefffb43548974b9e641b0c378757dd83f5a1b60fdbfa214049872",
+        "model_signature": "25ee2b8a8e204c9a33ebe89ba042139837ec344297d4f996e2273320a54412dc",
+        "raw_reference_associations": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "queue_reference_associations": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          9,
+          10
+        ],
+        "visible_candidates": 12,
+        "entries": 5,
+        "exits": 1,
+        "observations_sha256": "a8db7dcd6bfa957e80c34c7819c47972f5016ba51fbe6629b78e92f13fe1cfd9"
+      },
+      "1536": {
+        "frames_processed": 720,
+        "frames_replaced": 0,
+        "adapter_compute_fps": 40.55620194809045,
+        "max_lag_ms": 64.453167,
+        "source_sha256": "4b0835f7e8eefffb43548974b9e641b0c378757dd83f5a1b60fdbfa214049872",
+        "model_signature": "14238fbbae14ab2c9e17bc4b7cd9f9c97d5e2c28781bd3e369fa09da4894b90a",
+        "raw_reference_associations": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "queue_reference_associations": [
+          8,
+          10
+        ],
+        "visible_candidates": 3,
+        "entries": 2,
+        "exits": 2,
+        "observations_sha256": "6a5ae18903367db24a5a240af32e3c3a0bf204c3612190187cba46d8d576ab09"
+      }
+    },
+    {
+      "camera": "ire",
+      "1280": {
+        "frames_processed": 900,
+        "frames_replaced": 0,
+        "adapter_compute_fps": 49.593190912223676,
+        "max_lag_ms": 55.732,
+        "source_sha256": "a449e038d325d861d16e03227755fe4916cb02d721ac6e1af077d8afbd2d820d",
+        "model_signature": "25ee2b8a8e204c9a33ebe89ba042139837ec344297d4f996e2273320a54412dc",
+        "raw_reference_associations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "queue_reference_associations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "visible_candidates": 11,
+        "entries": 1,
+        "exits": 0,
+        "observations_sha256": "f09c8044693a239683c1f95adba17e720b5370392e4cecc10da4fbcc039f152b",
+        "reviewed_outside_associations": [],
+        "events_in_reviewed_window": [
+          {
+            "type": "entry",
+            "track_id": 368,
+            "time_s": 10.866666666666667,
+            "frame": 327,
+            "mode": "finite_line_crossing",
+            "continuity": "direct_observation"
+          }
+        ]
+      },
+      "1536": {
+        "frames_processed": 898,
+        "frames_replaced": 2,
+        "adapter_compute_fps": 44.37292530295816,
+        "max_lag_ms": 84.606267,
+        "source_sha256": "a449e038d325d861d16e03227755fe4916cb02d721ac6e1af077d8afbd2d820d",
+        "model_signature": "14238fbbae14ab2c9e17bc4b7cd9f9c97d5e2c28781bd3e369fa09da4894b90a",
+        "raw_reference_associations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          8,
+          9
+        ],
+        "queue_reference_associations": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          8,
+          9
+        ],
+        "visible_candidates": 12,
+        "entries": 1,
+        "exits": 0,
+        "observations_sha256": "50835c750ca4b78822cf6e350b3a3486ef6b76db88cf0f9508cad015a924392d",
+        "reviewed_outside_associations": [],
+        "events_in_reviewed_window": [
+          {
+            "type": "entry",
+            "track_id": 170,
+            "time_s": 10.9,
+            "frame": 328,
+            "mode": "finite_line_crossing",
+            "continuity": "direct_observation"
+          }
+        ]
+      }
+    }
+  ],
+  "decision": "Reject default resolution increase: reviewed queue associations regress on both cameras",
+  "unresolved": "Queue connection is sensitive to changes in detections and identity continuity; unseen-camera accuracy and complete counts remain unknown",
+  "limitation": "Ire candidate replaced 2 frames; queue regression there is confounded by observation gaps, so it is not an equal-input resolution-only comparison. Kakao retained all 720 frames."
+}

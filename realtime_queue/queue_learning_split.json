@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "frozen_before_training": true,
+  "grouping_method": "Assistant visual review of one representative frame per video, grouping repeated or potentially related locations conservatively",
+  "camera_independence_verified": false,
+  "limitation": "Source does not provide camera/session IDs. Visual location grouping is not proof of independent physical cameras.",
+  "train": [1,2,3,4,5,6,7,8,9,10,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34],
+  "validation": [11,12,13,14,41],
+  "test": [35,36,37,38,39,40,42,43,44],
+  "scene_groups": {
+    "campus_and_related_outdoors_conservative": [1,2,3,4,5,6,7,8,9,15,16,17,18,19,20,21,22,23,24,27,28,29,30,31,32,33,34],
+    "indoor_buffet": [10],
+    "window_cafe": [25,26],
+    "yellow_wall_gym": [11,12],
+    "column_atrium": [13,14],
+    "indoor_hall": [41],
+    "other_outdoor_locations_conservative": [35,36,37,38,39,40,42,43,44]
+  }
+}

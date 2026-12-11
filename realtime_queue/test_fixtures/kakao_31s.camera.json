@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "status": "calibration_draft",
+  "configured": false,
+  "coordinate_space": "source_pixels",
+  "video_sha256": "4b0835f7e8eefffb43548974b9e641b0c378757dd83f5a1b60fdbfa214049872",
+  "source_name": "kakao.mp4",
+  "reference_size": [
+    1280,
+    720
+  ],
+  "lines": {
+    "5": [
+      [
+        1036.6188659667969,
+        447.4700113932292
+      ],
+      [
+        982.6188659667969,
+        475.4700113932292
+      ]
+    ],
+    "10": [
+      [
+        896.2377319335938,
+        380.94002278645837
+      ],
+      [
+        842.2377319335938,
+        408.94002278645837
+      ]
+    ],
+    "15": [
+      [
+        755.8565979003906,
+        314.4100341796875
+      ],
+      [
+        701.8565979003906,
+        342.4100341796875
+      ]
+    ],
+    "entry_direction": [
+      [
+        1133,
+        471
+      ],
+      [
+        1176,
+        397
+      ]
+    ],
+    "boundary": [
+      [
+        1105,
+        428
+      ],
+      [
+        1185,
+        483
+      ]
+    ],
+    "queue_start": [
+      [
+        1177,
+        514
+      ],
+      [
+        1123,
+        542
+      ]
+    ]
+  },
+  "distance_setting": {
+    "mode": "user_defined",
+    "reference": "queue_start",
+    "origin_m": 0,
+    "units": "m",
+    "values": {
+      "5": 5,
+      "10": 10,
+      "15": 15
+    },
+    "interpolation": "none",
+    "auto_generated_lines": [
+      "5",
+      "10",
+      "15"
+    ],
+    "auto_geometry_version": 2,
+    "scale_basis": "image_extent_arbitrary"
+  },
+  "missing_lines": [],
+  "initial_inside": null,
+  "available_stalls": null,
+  "average_stall_use_s": null,
+  "csv_export": {
+    "enabled": false
+  },
+  "include_internal_wait": false
+}

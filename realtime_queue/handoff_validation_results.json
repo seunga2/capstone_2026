@@ -1,0 +1,361 @@
+{
+  "version": "2026.12.07.21",
+  "scope": "Seen-camera development and lifecycle verification; no universal accuracy claim",
+  "default_detector": "yolo11n",
+  "learned_candidate_applied_to_counts": false,
+  "cameras": [
+    {
+      "camera": "kakao",
+      "frames_processed": 720,
+      "frames_replaced": 0,
+      "max_lag_ms": 58.282733,
+      "model_signature": "131483b6419ac1ada002f181f174fe949267c1a89a9a9551110f1679252bc193",
+      "source_sha256": "4b0835f7e8eefffb43548974b9e641b0c378757dd83f5a1b60fdbfa214049872",
+      "observations_sha256": "8d1c36e0c4762661a3b6e0be1b19cc52f7e99783710bc12f70a3a4f20e297fa2",
+      "entries": 5,
+      "exits": 1,
+      "visible_candidates": 12,
+      "baseline_final_counts_and_candidate_ids_preserved": true,
+      "shadow": {
+        "status": "shadow_only",
+        "applied_to_counts": false,
+        "model_sha256": "141509371e948ff6043d91f20f0d33295348ef2e09ff53150afbd0f282d5fff0",
+        "refresh_s": 0.2,
+        "history_resets": 3,
+        "process_isolated": true,
+        "shadow_input_drops": 1,
+        "error": null
+      }
+    },
+    {
+      "camera": "ire",
+      "frames_processed": 900,
+      "frames_replaced": 0,
+      "max_lag_ms": 54.910667,
+      "model_signature": "131483b6419ac1ada002f181f174fe949267c1a89a9a9551110f1679252bc193",
+      "source_sha256": "a449e038d325d861d16e03227755fe4916cb02d721ac6e1af077d8afbd2d820d",
+      "observations_sha256": "9e736a6b7e239a93f7fc2f0a1ed9d05bc2c745133de122a56aab48d4d99a588c",
+      "entries": 1,
+      "exits": 0,
+      "visible_candidates": 11,
+      "baseline_final_counts_and_candidate_ids_preserved": true,
+      "shadow": {
+        "status": "shadow_only",
+        "applied_to_counts": false,
+        "model_sha256": "141509371e948ff6043d91f20f0d33295348ef2e09ff53150afbd0f282d5fff0",
+        "refresh_s": 0.2,
+        "history_resets": 0,
+        "process_isolated": true,
+        "shadow_input_drops": 5,
+        "error": null
+      }
+    }
+  ],
+  "checks": {
+    "synthetic_extent_change_and_recorded_crossing_audit": "passed",
+    "process_scene_isolation_and_model_compatibility": "passed",
+    "full_acceptance_suite": {
+      "total": 36,
+      "passed_initially": 34,
+      "skipped": 1,
+      "initial_errors": 1,
+      "error": "Overlay test omitted stream state and sourceWidth helper after prior stream integration",
+      "targeted_recheck": "passed after test fixture repair; no production UI change",
+      "combined_runnable_checks_passed": 35,
+      "entire_suite_rerun_after_fixture_repair": false
+    },
+    "network_disconnect_reconnection_and_csv": "passed",
+    "same_process_runtime_calibration_and_60s_live_csv": "passed",
+    "queue_overlay_900_frames": {
+      "passed": true,
+      "hidden_observations": 20472,
+      "shown_observations": 5846,
+      "scope": "Rendering follows queue classification; not independently labelled person accuracy"
+    },
+    "latest_track_discontinuity_guard": {
+      "related_checks_passed": 15,
+      "scope": "Synthetic known cases plus existing 1620 observations, calibration and CSV regression; not new-camera accuracy",
+      "gross_jump_threshold_body_heights": 2.5,
+      "exact_line_touch_followed_by_crossing": "false crossing prevented",
+      "later_continuous_crossing": "preserved",
+      "baseline_crossing_history": "unchanged in both cameras",
+      "full_GPU_and_lifecycle_suite_repeated_after_guard": false
+    },
+    "learned_candidate_v18": {
+      "model_sha256": "92b1f4ca3f15ee33c1332e3492fe5a496058e7308bb19c9c4bcd12c39734801e",
+      "validation": {
+        "samples": 2146,
+        "positives": 443,
+        "tp": 376,
+        "fp": 670,
+        "fn": 67,
+        "tn": 1033,
+        "precision": 0.35946462715105165,
+        "recall": 0.8487584650112867,
+        "f1": 0.5050369375419744,
+        "balanced_accuracy": 0.7276675472443398,
+        "brier": 0.3481556475162506
+      },
+      "test": {
+        "status": "not_scored",
+        "reason": "Use --evaluate-test only after validation selection"
+      },
+      "CCTV_partial_positive_associations": [
+        9,
+        10
+      ],
+      "reviewed_outside_points": 8,
+      "outside_associations": 0,
+      "applied_to_counts": false,
+      "GPU_process_timing_record_uses_previous_v16_weights": true,
+      "export_parity": "Passed during training; NumPy inference agrees with trained network within 1e-5",
+      "adapter_compatibility": "5 related checks passed after weight replacement"
+    },
+    "resolution_candidate": "Not adopted: queue-reference association losses, plus 2 replaced Ire frames; see resolution_comparison_results.json",
+    "frame_edge_and_transient_observation_guard": {
+      "root_cause": "A tracked box predicted 0.04-0.2 px below the frame bottom made the whole frame distance geometry unknown, which erased all queue dwell history. Kakao 1536 hit this at 28.08-28.17 s, 1.8 s before the reviewed frame.",
+      "change": "Foot points within 2 px of the frame are clamped; farther ones are excluded as unlocated and mark the queue count uncertain; per-observation invalid frames hold queue history instead of clearing it; source resets and calibration errors still clear it. No coordinates, IDs or learned scores are used.",
+      "synthetic_check": "test_queue_connection edge/transient case passed in 3 scale/rotation conditions",
+      "related_checks": {
+        "passed": 26,
+        "skipped": 1,
+        "modules": [
+          "test_calibration_bridge",
+          "test_counting_diagnostics",
+          "test_motion_replay",
+          "test_runtime_calibration",
+          "test_direction_history",
+          "test_queue_connection",
+          "test_minute_history_csv",
+          "test_web_app"
+        ]
+      },
+      "fixed_observation_replay_partial_reference_associations": {
+        "kakao_1280": {
+          "before": 7,
+          "after": 7,
+          "visible_candidates": 12
+        },
+        "kakao_1536": {
+          "before": 2,
+          "after": 9,
+          "raw_detector_associations": 10,
+          "visible_candidates_before": 3,
+          "visible_candidates_after": 19
+        },
+        "ire_1280": {
+          "before": 10,
+          "after": 10,
+          "visible_candidates": 11,
+          "reviewed_outside_associations": 0
+        },
+        "ire_1536": {
+          "before": 8,
+          "after": 8,
+          "visible_candidates": 12,
+          "reviewed_outside_associations": 0,
+          "frames_replaced": 2
+        }
+      },
+      "crossing_history": "Unchanged; entry/exit logic not modified",
+      "limitations": "Partial reviewed references only. Kakao 1536 now shows 19 candidates against a reviewed minimum of 12; some may be partial or overlapping boxes of the same person and are not independently labelled. Default detector input stays 1280. No new-camera accuracy claim. Fresh GPU inference was not repeated; replay uses recorded observations."
+    },
+    "scoped_post_walk_uncertainty": {
+      "change": "A paused walker marks the queue count uncertain only if it lies within start-connected link reach of the observed queue. Far paused walkers are reported as post_walk_unlinked and are still never counted or used as links.",
+      "membership_changed": false,
+      "frames_with_defined_queue_count": {
+        "kakao_1280": [
+          46,
+          51
+        ],
+        "kakao_1536": [
+          20,
+          20
+        ],
+        "ire_1280": [
+          12,
+          15
+        ],
+        "ire_1536": [
+          35,
+          38
+        ]
+      },
+      "unchanged": "Final candidates, reviewed associations (7, 9, 10, 8), reviewed outside associations 0, entry/exit history",
+      "related_checks": {
+        "passed": 27,
+        "skipped": 1
+      },
+      "limitation": "Most frames remain collecting_evidence because paused walkers near the queue, newly seen IDs and missing members are genuine uncertainty under the current rules."
+    },
+    "rejected_id_handover_candidate": {
+      "idea": "Let a new ID at a just-vanished member position (<=0.5 body height, 0.67-1.5 scale, <=1.5 s, one-to-one) continue that member dwell",
+      "result": "No reviewed association gain; defined-count frames ire 1280 12->15 only; frame-to-frame candidate change sum rose slightly on Ire 1536 (226->229)",
+      "decision": "Not adopted; tracker successor IDs often arrive later than 0.75 s or at larger scale changes, so the rule rarely triggered on these clips"
+    },
+    "kakao_1536_overlap_visual_check": {
+      "reviewer": "assistant visual review of the final source frame (29.96 s) with recorded 1536 boxes drawn; not confirmed by the user",
+      "question": "Whether the 19 Kakao 1536 queue candidates include duplicate boxes of one person",
+      "result": "All 19 boxes cover distinct visible people standing in the queue. Overlapping pairs (7/11, 13/61, 6/255) are two people one directly behind the other, not partial boxes of one person. Box 26 spans two adjacent people. Several further queue members are visible without a box, so the visible queue exceeds 19.",
+      "walking_person_between_queue_members": "Excluded (not a candidate)",
+      "decision": "No duplicate-merging rule added: merging by foot proximity or containment would remove real people standing in depth. Default input remains 1280 until a fresh GPU comparison is repeated with the current engine.",
+      "not_a_full_label": true
+    },
+    "fresh_gpu_resolution_comparison_v20": {
+      "engine_sha256": "b6e9e809378b737f4394e22ecdcac9c366d8c76a2f6702adadc5fb79d7987d2d",
+      "detector": "yolo11n shared, same engine, 30 s each, local outputs/fresh_v20_<imgsz>/<camera> (not committed)",
+      "kakao": {
+        "1280": {
+          "frames": "720/720",
+          "replaced": 0,
+          "candidates": 12,
+          "reviewed_associations": 7,
+          "raw_associations": 9,
+          "entries_exits": [
+            5,
+            1
+          ],
+          "defined_count_frames": 51
+        },
+        "1536": {
+          "frames": "720/720",
+          "replaced": 0,
+          "candidates": 19,
+          "reviewed_associations": 9,
+          "raw_associations": 10,
+          "entries_exits": [
+            2,
+            2
+          ],
+          "defined_count_frames": 20
+        }
+      },
+      "ire": {
+        "1280": {
+          "frames": "900/900",
+          "replaced": 0,
+          "candidates": 11,
+          "reviewed_associations": 10,
+          "outside_associations": 0,
+          "entries_exits": [
+            1,
+            0
+          ],
+          "defined_count_frames": 15
+        },
+        "1536": {
+          "frames": "898/900",
+          "replaced": 2,
+          "candidates": 12,
+          "reviewed_associations": 8,
+          "outside_associations": 0,
+          "entries_exits": [
+            1,
+            0
+          ],
+          "defined_count_frames": 65
+        }
+      },
+      "consistency": "Fresh results equal the recorded-observation replay for every camera and size",
+      "decision": "Keep 1280 default. 1536 now keeps more Kakao queue members but loses two Ire references, replaces 2 Ire frames, and changes Kakao entry/exit totals (5/1 -> 2/2) without event truth to say which is right."
+    },
+    "post_walk_flag_requires_foot_travel": {
+      "change": "A frame can still be excluded as moving, but the post-walk 3 s recheck is set only after real foot travel (>=0.25 body height net) or a fast path (>2x slow speed). Box jitter and height changes no longer lock standing waiters out of the count.",
+      "user_labels": "user_queue_review_labels.json, 17 answered (16 waiters, 1 non-waiter); the same labels guided this change, so this is not an independent test",
+      "labelled_waiters_counted_at_review_frame": [
+        0,
+        4
+      ],
+      "labelled_non_waiter_counted": [
+        0,
+        0
+      ],
+      "defined_count_frames": {
+        "kakao_1280": [
+          51,
+          57
+        ],
+        "kakao_1536": [
+          20,
+          54
+        ],
+        "ire_1280": [
+          15,
+          42
+        ],
+        "ire_1536": [
+          38,
+          78
+        ]
+      },
+      "frame_to_frame_count_change_sum": {
+        "kakao_1280": [
+          129,
+          149
+        ],
+        "kakao_1536": [
+          163,
+          186
+        ],
+        "ire_1280": [
+          121,
+          171
+        ],
+        "ire_1536": [
+          226,
+          263
+        ]
+      },
+      "unchanged": "Final reviewed associations (7, 9, 10, 8), Ire reviewed outside pedestrians 0, entry/exit history; Ire 1536 final candidates 12->13",
+      "related_checks": {
+        "passed": 28,
+        "skipped": 1,
+        "new_synthetic": "jitter waiter not locked; real stopped walker still rechecked (fails on previous engine)"
+      },
+      "limitation": "12 of 16 labelled waiters are still not counted at those frames (connection/new-ID paths). Count fluctuates more because more people pass in and out of the count."
+    },
+    "remaining_labelled_misses_v21": {
+      "missed": 12,
+      "of_user_waiters": 16,
+      "paths": {
+        "outside_drawn_corridor_short_dwell": "8 of 12 stand just outside the user distance corridor; nearby support needs the 3 s confirmed dwell AND must already be in the connection set, so recently settled people are excluded",
+        "real_short_moves_in_line": "7 of 12 had >=0.25 body-height foot travel (shuffling forward or joining) and still wait for the 3 s recheck",
+        "inherited_walk_after_id_change": "1 of 12 (new ID near a vanished walker)"
+      },
+      "rejected_trial": "Shorter 1.5 s dwell for nearby support alone changed nothing, because those people are also not in the connection set; a combined connection change was not validated before the deadline and is not applied",
+      "next": "Admit nearby support to the connection set after a shorter observed dwell and allow forward shuffles toward the queue start for start-connected people; validate against user_queue_review_labels.json plus new labels from other frames"
+    },
+    "final_handoff_20261208": {
+      "commits": [
+        "613d4fa distance proposal follows standing chain and perspective",
+        "040538c entry/exit reported as not implemented",
+        "436c6f8 provisional auto lines so queue and wait are always shown",
+        "330a63d CSV created at start, minute accumulation, completion at end, download button",
+        "807325c black source frames hold the queue; post-blackout same-spot handover"
+      ],
+      "auto_distance_lines": "Recorded-track replay: direction matches saved user lines on kakao and ire; spacing about 1.3-1.4x longer than those lines (not ground truth)",
+      "queue_always_shown": "Recorded kakao replay with auto lines: queue and wait shown on 543 of 648 frames; others show 대기자 확인 중",
+      "csv_web_flow": "GPU web runs: kakao 31 s gave one partial row; ire 75 s gave a file at start, a full row at 60 s and a partial row at the end; download kept the UTF-8 BOM",
+      "black_frames": "ire 75 s GPU rerun: 36 black frames held instead of 0 waiters; 3 vanished waiters taken over after the first blackout; after the 66 s blackout people reappeared 23-73 px away and were rechecked",
+      "unit_tests": "python -m unittest discover: 41 run: 39 passed, 2 skipped (GPU venv)",
+      "scope": "Recorded sample videos only; not independent operational accuracy"
+    }
+  },
+  "detector_comparison": {
+    "candidate": "yolo11s, NMS IoU 0.85",
+    "decision": "rejected_as_default",
+    "reason": "Raw detection improvement did not preserve queue pipeline: Kakao final candidates fell from 12 to 0",
+    "full_accuracy": null
+  },
+  "gpu_and_full_lifecycle_validation_version": "2026.12.07.16",
+  "latest_engine_sha256": "079c66868a1e08c977e1eaed8621be72b5dc6f33379cee038e2711eca5aa9bec",
+  "unresolved_before_handoff": [
+    "Independent unseen-camera operational accuracy is unmeasured",
+    "Complete queue totals and actual wait durations are unknown",
+    "Learned candidate remains shadow-only because public validation precision is low",
+    "Kakao 1536 candidates appear to be distinct people on visual check; a fresh 1280 vs 1536 GPU comparison with the current engine has not been repeated",
+    "Entry/exit counting is reported as not implemented (computed but hidden) because its accuracy is insufficient",
+    "Automatic distance line spacing is arbitrary (1.7 m body assumption) and may be longer than real metres",
+    "Labelled waiters: 4 of 16 counted at their review frames; queue count fluctuates between frames"
+  ]
+}
